@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Chichi's Flower — flowers, after dark</title>
+<meta name="claude:search" content="一家花店的作品與報價網站，展示花束、婚禮捧花、開幕花籃、盆花與空間佈置作品。訪客可依分類、價格篩選作品，查看照片與花材說明，並了解訂購方式與營業時間。版面以大幅花藝照片為主，風格安靜簡約。">
+    <link rel="icon" href="img/logo_ig.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        /* —— UNO EDITORIAL 參考：米色外底 × 紙面、髮絲線、黑灰文字、照片降飽和 —— */
+        --outer:#ffffff;          /* 頁面外的底色 — 純白 */
+        --sheet:#ffffff;          /* 紙面 — 純白 */
+        --sheet2:#f7f7f5;
+        --ink:#23231f;            /* 近黑文字 */
+        --body:#57544b;
+        --muted:#8b877a;
+        --faint:#aaa696;
+        --line:#d8d2bf;           /* 髮絲線 */
+        --line-ink:#23231f;
+        --warn:#a34d1c; --warn-bg:#f6e9dc; --bad:#9c2b30; --bad-bg:#f6e3e3;
+        --ok:#4c6636; --ok-bg:#e9edda;
+        --display:"Bodoni Moda","Noto Serif TC",serif;
+        --serif:"Noto Serif TC",serif;
+        --sans:"Jost","Noto Sans TC",sans-serif;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --outer:#100f0d; --sheet:#1a1915; --sheet2:#211f1a;
+          --ink:#ece7d8; --body:#b9b4a4; --muted:#8f8a7a; --faint:#6d695c;
+          --line:#353228; --line-ink:#ece7d8;
+          --warn:#eda76f; --warn-bg:#3a2817; --bad:#ff9a9e; --bad-bg:#3a1e20;
+          --ok:#b5d69a; --ok-bg:#27331b;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--outer);color:var(--body);
+        font-family:var(--serif);font-weight:300;
+        font-size:12.5px;line-height:2;letter-spacing:.04em;
+        -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+      ::selection{background:var(--line)}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+      button{font:inherit;cursor:pointer}
+      a{color:var(--ink)}
+      :focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+      img{display:block;max-width:100%;filter:saturate(.68) contrast(.99) brightness(1.02)}
+      @media (prefers-color-scheme: dark){img{filter:saturate(.6) brightness(.92)}}
+      h1,h2,h3{font-family:var(--display);color:var(--ink);font-weight:400}
+      .sheet{max-width:1180px;margin:0 auto;background:var(--sheet);
+        border-left:1px solid var(--line);border-right:1px solid var(--line);
+        box-shadow:0 30px 80px rgba(0,0,0,.06)}
+      .in{padding:0 56px}
+      .rule{border-top:1px solid var(--line)}
+      .kicker{font-family:var(--sans);font-size:.62rem;font-weight:400;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);margin:0}
+      .kicker .zh{font-family:"Noto Sans TC",sans-serif;letter-spacing:.3em}
+
+      /* top bar — UNO：品牌左、選單右、下方一條髮絲線 */
+      .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--sheet) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+      .topbar-in{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+      .in.topbar-in{padding-top:20px;padding-bottom:16px}
+      @media (max-width:560px){.in.topbar-in{padding-top:14px;padding-bottom:12px;gap:12px}.brand{font-size:.9rem;letter-spacing:.24em}}
+      .brand{font-family:var(--display);font-size:1.02rem;color:var(--ink);text-decoration:none;letter-spacing:.3em;text-transform:uppercase;line-height:1.4}
+      .brand small{display:block;font-family:var(--serif);font-size:.66rem;color:var(--muted);letter-spacing:.5em;text-transform:none;margin-top:3px}
+      .brand img{height:46px;width:auto;filter:none}
+      @media (prefers-color-scheme: dark){.brand img{filter:invert(1) brightness(.95)}}
+      @media (max-width:560px){.brand img{height:38px}}
+      .topnav{margin-left:auto;display:flex;gap:34px;flex-wrap:wrap}
+      .topnav a{font-family:var(--sans);font-size:.64rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+      .topnav a:hover{color:var(--ink)}
+
+      /* hero — UNO：左大圖（無圓角、降飽和）、右側襯線自介 */
+      .hero{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+      .hero-img{margin:0;border-right:1px solid var(--line)}
+      .hero-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/4.6}
+      .hero-txt{padding:72px 64px 60px;display:flex;flex-direction:column;justify-content:center}
+      .hero-txt .hi{font-family:var(--display);font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.3;color:var(--ink);margin:0 0 8px}
+      .hero-txt .hi em{font-style:italic}
+      .hero-txt h1{font-family:var(--serif);font-weight:500;font-size:1.06rem;letter-spacing:.22em;margin:0 0 34px;color:var(--ink)}
+      .hero-txt .lead{margin:0 0 44px;font-size:.8rem;line-height:2.2;max-width:26em}
+      .info-rows{border-top:1px solid var(--line)}
+      .info-row{display:flex;gap:18px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.76rem;align-items:baseline}
+      .info-row .k{flex:none;width:3.2em;font-family:var(--sans);font-size:.6rem;letter-spacing:.34em;color:var(--faint)}
+      .info-row b{font-weight:500;color:var(--ink)}
+      .note{font-size:.72rem;color:var(--muted);line-height:2}
+
+      /* strip — UNO 中段：小字欄＋小圖交錯，髮絲線分隔 */
+      .strip{display:grid;grid-template-columns:1.25fr .62fr 1.25fr .62fr;gap:44px;padding:64px 0 70px;align-items:start}
+      .strip h3{font-size:1rem;margin:0 0 14px;letter-spacing:.06em}
+      .strip h3 em{font-style:italic}
+      .strip p{font-size:.74rem;line-height:2.15;margin:0 0 12px;text-align:justify}
+      .strip figure{margin:0}
+      .strip figure img{width:100%;aspect-ratio:1/1.15;object-fit:cover}
+      .strip figcaption{font-family:var(--sans);font-size:.58rem;letter-spacing:.26em;color:var(--faint);padding-top:10px;text-transform:uppercase}
+      .strip figure.down{margin-top:0}
+
+      /* approach — UNO 下段：左圖、右大標題＋小字 */
+      .approach{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;padding:84px 0 90px;align-items:center}
+      .approach figure{margin:0}
+      .approach figure img{width:100%;aspect-ratio:3/3.6;object-fit:cover}
+      .approach figcaption{font-family:var(--sans);font-size:.58rem;letter-spacing:.26em;color:var(--faint);padding-top:10px;text-transform:uppercase}
+      .approach h2{font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.3;margin:18px 0 8px}
+      .approach h2 em{font-style:italic}
+      .approach .zh-sub{font-family:var(--serif);font-size:.92rem;letter-spacing:.3em;color:var(--ink);margin:0 0 30px}
+      .approach p{font-size:.78rem;line-height:2.2;margin:0 0 16px;max-width:34em;text-align:justify}
+
+      /* 目錄 */
+      .catalog{padding:78px 0 90px}
+      .cat-head{display:flex;align-items:baseline;gap:26px;flex-wrap:wrap;margin-bottom:8px}
+      .cat-head h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0}
+      .cat-head h2 em{font-style:italic}
+      .cat-head p{margin:0 0 0 auto;font-size:.74rem;color:var(--muted)}
+      .filters{border-top:1px solid var(--line);margin-top:26px}
+      .frow{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+      .frow .flabel{font-family:var(--sans);font-size:.6rem;color:var(--faint);letter-spacing:.36em;width:5.6em;flex:none;text-transform:uppercase}
+      .pill{border:none;background:none;color:var(--muted);padding:2px 4px;font-family:var(--serif);font-size:.78rem;letter-spacing:.1em;min-height:1.8rem;text-underline-offset:5px}
+      .pill:hover{color:var(--ink)}
+      .pill[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px}
+      .pill-sep{color:var(--line);font-size:.7rem}
+      .frow input[type="search"],.frow select{border:none;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);border-radius:0;padding:4px 2px;font:inherit;font-size:.78rem;min-height:2rem}
+      .frow input[type="search"]{flex:1;min-width:150px}
+      .frow input[type="search"]::placeholder{color:var(--faint)}
+      .toggle{border:none;background:none;color:var(--muted);padding:2px 4px;font-size:.78rem;letter-spacing:.08em;min-height:1.8rem;text-underline-offset:5px}
+      .toggle[aria-pressed="true"]{color:var(--ink);text-decoration:underline}
+      .count-line{font-family:var(--sans);font-size:.62rem;color:var(--muted);margin:40px 0 6px;letter-spacing:.3em;text-transform:uppercase;display:flex;align-items:baseline;gap:14px}
+      .count-line::after{content:"";flex:1;height:1px;background:var(--line)}
+      .count-line b{color:var(--ink);font-family:var(--display);font-size:1.1rem;font-weight:500;letter-spacing:0}
+
+      /* cards — 無框無底色：髮絲線＋大圖＋襯線標題＋小字，訂購是文字連結（與前幾版的圓角卡完全不同） */
+      .grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:44px}
+      .card{border-top:1px solid var(--line-ink);padding:26px 0 40px;margin-top:34px;display:flex;flex-direction:column}
+      .card .ph{aspect-ratio:4/5;overflow:hidden;background:var(--sheet2)}
+      .card .ph img{width:100%;height:100%;object-fit:cover;transition:filter .8s ease}
+      .card:hover .ph img{filter:saturate(1) contrast(1)}
+      @media (prefers-color-scheme: dark){.card:hover .ph img{filter:saturate(.9) brightness(1)}}
+      .card .noph{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:26px;text-align:center;border:1px solid var(--line);margin:10px;background:var(--sheet)}
+      .noph .ini{font-family:var(--display);font-style:italic;font-size:2.2rem;color:var(--muted);line-height:1}
+      .noph .small{font-family:var(--sans);font-size:.58rem;color:var(--faint);letter-spacing:.3em;text-transform:uppercase;line-height:2}
+      .card .body{padding-top:20px;display:flex;flex-direction:column;gap:7px;flex:1}
+      .card .no{font-family:var(--sans);font-size:.6rem;color:var(--faint);letter-spacing:.34em}
+      .card h3{margin:0;font-family:var(--serif);font-size:1.02rem;line-height:1.6;font-weight:600;letter-spacing:.04em}
+      .card h3 .size{font-family:var(--display);font-style:italic;font-size:.9rem;margin-left:7px;font-weight:400;color:var(--muted)}
+      .card .spec{font-family:var(--sans);font-size:.6rem;color:var(--muted);letter-spacing:.26em;text-transform:uppercase}
+      .card .desc{font-size:.73rem;color:var(--body);margin:0;flex:1;line-height:2.05;text-align:justify}
+      .meta{display:flex;flex-wrap:wrap;gap:6px}
+      .tag{font-family:var(--sans);font-size:.6rem;border:1px solid var(--line-ink);color:var(--ink);padding:2px 9px;letter-spacing:.18em}
+      .tag.stop{border-color:var(--warn);color:var(--warn)}
+      .price-row{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+      .price{font-family:var(--display);font-size:1.3rem;color:var(--ink);letter-spacing:.02em}
+      .price small{font-size:.66rem;color:var(--muted);font-family:var(--serif);letter-spacing:.06em}
+      .price.ask{font-family:var(--serif);font-size:.8rem;font-weight:600;color:var(--ink);letter-spacing:.08em}
+      .actions{display:flex;align-items:baseline;gap:22px;margin-top:12px}
+      .btn{border:none;background:none;padding:0;color:var(--ink);font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;text-decoration:underline;text-underline-offset:6px;min-height:2rem}
+      .btn:hover{color:var(--muted)}
+      .btn:disabled{opacity:.35;cursor:not-allowed;text-decoration:none}
+      .ig-link{font-family:var(--sans);font-size:.64rem;color:var(--muted);text-decoration:none;letter-spacing:.24em;text-transform:uppercase}
+      .ig-link:hover{color:var(--ink)}
+      .empty{border-top:1px solid var(--line);padding:52px 0;text-align:center;color:var(--muted);font-size:.8rem;letter-spacing:.06em}
+
+      /* 收尾聯絡 — UNO 式置中斜體大字＋黑色長方按鈕 */
+      .talk{padding:96px 0 100px;text-align:center}
+      .talk h2{font-style:italic;font-size:clamp(2.4rem,5.6vw,4rem);line-height:1.2;margin:20px 0 4px}
+      .talk .zh-title{font-family:var(--serif);font-size:1rem;letter-spacing:.4em;color:var(--ink);margin:0 0 18px}
+      .talk p{max-width:32em;margin:0 auto 42px;font-size:.78rem;line-height:2.15}
+      .talk-actions{display:flex;gap:30px;justify-content:center;align-items:center;flex-wrap:wrap}
+      .talk .btn-solid{background:var(--ink);color:var(--sheet);text-decoration:none;padding:15px 42px;font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.34em;text-transform:uppercase;display:inline-block}
+      .talk .btn-solid:hover{opacity:.82}
+      .talk .u-link{font-family:var(--sans);font-size:.66rem;color:var(--muted);letter-spacing:.28em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+
+      /* dialog — 方角、紙面、髮絲線 */
+      dialog{border:1px solid var(--line-ink);background:var(--sheet);color:var(--body);max-width:520px;width:calc(100% - 32px);padding:0;border-radius:0;box-shadow:0 30px 70px rgba(40,34,18,.35)}
+      dialog::backdrop{background:rgba(35,32,24,.5)}
+      .dlg-in{padding:36px}
+      .dlg-in h3{margin:0 0 4px;font-size:1.2rem;font-family:var(--serif);font-weight:600}
+      .dlg-in p{font-size:.78rem}
+      .dlg-in textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:0;padding:10px;font:inherit;font-size:.8rem;background:var(--sheet2);color:var(--ink);resize:vertical}
+      .dlg-actions{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px;align-items:center}
+      .dlg-actions .btn-solid{background:var(--ink);color:var(--sheet);border:none;padding:12px 26px;font-family:var(--sans);font-size:.66rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;display:inline-block;cursor:pointer}
+      .x{float:right;border:1px solid var(--line);background:none;width:36px;height:36px;font-size:.9rem;color:var(--ink);border-radius:0}
+
+      footer{padding:70px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+      .foot-brand{font-family:var(--display);font-size:clamp(1.5rem,3.4vw,2.2rem);color:var(--ink);letter-spacing:.24em;text-transform:uppercase;text-align:center;line-height:1.4}
+      .foot-brand .en{display:block;font-style:italic;text-transform:none;font-size:.95rem;letter-spacing:.1em;color:var(--muted);margin-top:8px}
+      .foot-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:48px;margin-top:52px;padding-top:34px;border-top:1px solid var(--line)}
+      footer h3{margin:0 0 12px;font-family:var(--sans);font-size:.6rem;font-weight:500;letter-spacing:.36em;color:var(--muted);text-transform:uppercase}
+      footer p,footer li{font-size:.76rem;line-height:2.05}
+      footer ul{margin:0;padding:0;list-style:none}
+      footer a{color:var(--ink)}
+      .foot-note{border-top:1px solid var(--line);margin-top:38px;padding-top:16px;font-size:.68rem;color:var(--muted);letter-spacing:.08em;text-align:center}
+
+      @media (max-width:900px){
+        .in{padding:0 24px}
+        .topnav{display:none}
+        .hero{grid-template-columns:1fr}
+        .hero-img{border-right:none;border-bottom:1px solid var(--line)}
+        .hero-img img{aspect-ratio:4/3.4}
+        .hero-txt{padding:48px 0 52px}
+        .strip{grid-template-columns:1fr 1fr;gap:30px;padding:52px 0}
+        .strip figure.down{margin-top:0}
+        .approach{grid-template-columns:1fr;gap:40px;padding:60px 0}
+        .grid{grid-template-columns:1fr 1fr;column-gap:26px}
+        .foot-grid{grid-template-columns:1fr}
+        .cat-head p{margin-left:0}
+        .talk{padding:70px 0}
+      }
+      @media (max-width:560px){.strip{grid-template-columns:1fr}}
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .card .ph img{transition:none}
+      }
+    
+      .topnav button{border:none;background:none;padding:0;font-family:var(--sans);font-size:.64rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);min-height:2rem}
+      .topnav button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+      .frow[hidden]{display:none}
+      .szhint{font-size:.7rem;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--line);margin:0}
+      .szhint[hidden]{display:none}
+      .card .ph{position:relative;cursor:zoom-in}
+      .card .ph img{transform:scale(var(--z,1))}
+      .cropbtn{position:absolute;right:10px;top:10px;background:var(--sheet);color:var(--ink);border:1px solid var(--line-ink);font-family:var(--sans);font-size:.6rem;letter-spacing:.2em;padding:4px 10px;z-index:2}
+      .intl{font-family:var(--sans);font-size:.6rem;color:var(--muted);letter-spacing:.12em;display:flex;flex-wrap:wrap;gap:4px 12px}
+      .intl .low{color:var(--bad)}
+      .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:30px 0 0}
+      .stats[hidden]{display:none}
+      .stats div{border-top:1px solid var(--line-ink);padding-top:8px}
+      .stats small{font-family:var(--sans);font-size:.58rem;letter-spacing:.3em;color:var(--faint)}
+      .stats b{display:block;font-family:var(--display);font-size:1.8rem;font-weight:400;color:var(--ink)}
+      .stats span{font-size:.7rem}
+      /* detail dialog */
+      #dlv{max-width:1000px;width:calc(100% - 32px);max-height:92vh;overflow:auto}
+      .dv{display:grid;grid-template-columns:1.05fr 1fr;gap:0}
+      .dv .gal{border-right:1px solid var(--line);background:var(--sheet2)}
+      .dv .gal img#mainph{width:100%;max-height:78vh;object-fit:contain;background:var(--sheet2)}
+      .thumbs{display:flex;gap:6px;padding:10px;overflow-x:auto;border-top:1px solid var(--line)}
+      .th{flex:0 0 58px;height:58px;padding:0;border:1px solid transparent;background:none;opacity:.55;border-radius:0}
+      .th.on{opacity:1;border-color:var(--ink)}
+      .th img{width:100%;height:100%;object-fit:cover}
+      .dv .txt{padding:40px 36px;display:flex;flex-direction:column;gap:10px}
+      .dv h3{margin:0;font-family:var(--serif);font-weight:600;font-size:1.3rem;letter-spacing:.04em}
+      .dv dl{display:grid;grid-template-columns:5em 1fr;margin:8px 0 0;border-top:1px solid var(--line)}
+      .dv dt,.dv dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:.74rem}
+      .dv dt{font-family:var(--sans);font-size:.6rem;letter-spacing:.3em;color:var(--faint)}
+      .dv .int{font-size:.72rem;color:var(--muted);border-top:1px solid var(--line-ink);padding-top:10px;margin-top:6px}
+      .dv .int b{color:var(--ink)}
+      .dv .x{position:absolute;right:12px;top:12px;background:var(--sheet)}
+      /* crop */
+      #cdlg{max-width:420px}
+      .cframe{aspect-ratio:4/5;overflow:hidden;background:var(--sheet2);touch-action:none;cursor:grab}
+      .cframe img{width:100%;height:100%;object-fit:cover;filter:none;pointer-events:none;user-select:none}
+      .cpick{display:flex;gap:6px;overflow-x:auto;margin-top:10px}
+      .cp{flex:0 0 50px;height:50px;padding:0;border:1px solid transparent;background:none;opacity:.55;border-radius:0}
+      .cp.on{opacity:1;border-color:var(--ink)}
+      .cp img{width:100%;height:100%;object-fit:cover}
+      .crow{display:flex;gap:10px;align-items:center;margin:12px 0}.crow input{flex:1}
+      @media (max-width:900px){.dv{grid-template-columns:1fr}.dv .gal{border-right:none;border-bottom:1px solid var(--line)}.dv .txt{padding:28px 22px}.stats{grid-template-columns:1fr 1fr}}
+      @media (max-width:560px){.grid{grid-template-columns:1fr 1fr;column-gap:16px}.card{padding:16px 0 28px;margin-top:20px}.card .desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.actions{flex-direction:column;gap:4px}.price{font-size:1.05rem}.frow{flex-wrap:nowrap;overflow-x:auto}.frow .pill{white-space:nowrap}}
+      @media (max-width:900px){.topnav{display:flex;gap:16px}.topnav a{display:none}.hero-txt{padding:44px 24px 48px}}
+      @media (max-width:560px){.frow.scroll>span[id]{display:flex;flex-wrap:nowrap;align-items:center}.frow.tools{flex-wrap:wrap}.frow.tools input[type="search"]{flex:1 1 100%}}
+      .mode-sw{text-align:center;margin:10px 0 0;font-size:.62rem;color:var(--faint)}
+      .mode-sw button{border:none;background:none;color:var(--faint);font-size:.62rem;letter-spacing:.2em;padding:2px 6px}
+      .mode-sw button[aria-pressed="true"]{color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+      .topnav a{font-size:.76rem;letter-spacing:.32em;font-family:var(--serif)}
+      .talk .zh-title{text-align:center}
+      .talk .btn-solid.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+      .info-row a{color:inherit;text-decoration:none}
+      @media (max-width:900px){.topnav{display:flex!important;gap:18px}.topnav a{display:inline!important;letter-spacing:.2em}}
+      /* 作品目錄篩選：減線、單一面板、選取態實心 */
+      .catalog .cat-head{flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:0}
+      .catalog .cat-head h2 em{font-size:.62em;color:var(--muted);margin-left:.4em}
+      .catalog .cat-head p{margin:0}
+      .filters{border-top:none;margin-top:28px;background:var(--sheet2);padding:18px 22px 20px}
+      .frow{border-bottom:none;padding:6px 0;gap:6px 6px}
+      .frow .flabel{font-family:var(--serif);font-size:.72rem;letter-spacing:.2em;color:var(--muted);width:4em;text-transform:none}
+      .pill{border:1px solid transparent;border-radius:999px;padding:3px 14px;min-height:2rem;color:var(--body)}
+      .pill:hover{border-color:var(--line)}
+      .pill[aria-pressed="true"]{background:var(--ink);color:var(--sheet);text-decoration:none;border-color:var(--ink)}
+      #colorPills .pill{font-size:.74rem;padding:2px 12px}
+      .szhint{border-bottom:none;padding:2px 0 6px 4em}
+      .frow.tools{margin-top:12px;padding-top:14px;border-top:1px solid var(--line);gap:10px 18px}
+      .frow input[type="search"]{background:var(--sheet);border:1px solid var(--line);padding:6px 12px}
+      .frow select{border-bottom:none}
+      .count-line{margin:26px 0 0;font-family:var(--serif);font-size:.74rem;letter-spacing:.12em;text-transform:none}
+      .count-line::after{display:none}
+      .count-line b{font-size:1rem}
+      .hero-cta{display:flex;gap:12px;margin:-18px 0 34px;flex-wrap:wrap}
+      .cta{display:inline-block;padding:13px 28px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-family:var(--sans);font-size:.72rem;letter-spacing:.24em}
+      .cta.solid{background:var(--ink);color:var(--sheet)}
+      .card .actions .btn{border:1px solid var(--ink);text-decoration:none;padding:8px 16px;min-height:2.6rem;font-size:.7rem;letter-spacing:.2em}
+      .card .actions .btn:hover{background:var(--ink);color:var(--sheet)}
+      .faq{padding:70px 0 20px}
+      .faq h2{font-size:clamp(1.5rem,2.8vw,2rem);margin:0 0 22px}
+      .faq-list{border-top:1px solid var(--line-ink)}
+      .faq details{border-bottom:1px solid var(--line)}
+      .faq summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font-size:.86rem;color:var(--ink);position:relative;letter-spacing:.06em}
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary::after{content:"+";position:absolute;right:4px;top:13px;font-size:1.1rem;color:var(--muted)}
+      .faq details[open] summary::after{content:"−"}
+      .faq details p{margin:0 0 18px;font-size:.8rem;line-height:2;color:var(--body);max-width:40em}
+      .faq details a{color:var(--ink)}
+      /* ===== 品牌色延伸：取自 IG 頭像的奶油黃 ===== */
+      :root{--accent:#efe3a0;--accent-soft:#f6f0d4;--accent-ink:#6f6431;--rv-bg1:#f7f7f5;--rv-bg2:#f6f0d4;--rv-bg3:#f1ece3}
+      @media (prefers-color-scheme: dark){:root{--accent:#8a7d3e;--accent-soft:#2a271b;--accent-ink:#e6da9c;--rv-bg1:#211f1a;--rv-bg2:#29261a;--rv-bg3:#26221d}}
+
+      /* ===== Logo 開場 ===== */
+      #intro{position:fixed;inset:0;z-index:999;background:var(--sheet);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;cursor:pointer}
+      #intro .intro-line{display:block;width:120px;height:1px;background:var(--ink);transform-origin:left center;transform:scaleX(0)}
+      #intro svg{width:84px;height:84px;overflow:visible}
+      #intro .ring,#intro .dia{fill:none;stroke:var(--ink);stroke-width:1.4}
+      #intro .dia{fill:var(--accent);fill-opacity:0}
+      #intro .dot{fill:var(--ink)}
+      #intro img{height:78px;width:auto;opacity:0;filter:none}
+      @media (prefers-color-scheme: dark){#intro img{filter:invert(1) brightness(.95)}}
+      @media (max-width:560px){#intro svg{width:60px;height:60px}#intro img{height:44px}}
+
+      /* ===== 評價 Bento ===== */
+      .rv{padding:76px 0 40px}
+      .rv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:30px}
+      .rv-head h2{font-size:clamp(1.5rem,2.8vw,2rem);margin:10px 0 0}
+      .rv-sum{display:flex;align-items:center;gap:16px}
+      .avs{display:flex}
+      .avs span{width:34px;height:34px;border-radius:50%;border:2px solid var(--sheet);margin-left:-10px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-style:italic;font-size:.8rem;color:var(--ink);background:var(--accent-soft)}
+      .avs span:nth-child(2){background:var(--rv-bg3)}.avs span:nth-child(3){background:var(--accent)}.avs span:nth-child(4){background:var(--sheet2)}.avs span:nth-child(5){background:var(--ink);color:var(--sheet)}
+      .avs span:first-child{margin-left:0}
+      .rv-score{display:grid;grid-template-columns:auto auto;column-gap:10px;align-items:center;line-height:1.3}
+      .rv-score b{font-family:var(--display);font-size:2rem;font-weight:500;color:var(--ink);grid-row:span 2}
+      .stars{color:var(--accent-ink);letter-spacing:.12em;font-size:.8rem}
+      .rv-score small{color:var(--muted);font-size:.68rem}
+      .bento{position:relative;height:600px}
+      .bc{position:absolute;border-radius:18px;overflow:hidden;background:var(--rv-bg1);transition:transform .35s ease,box-shadow .35s ease}
+      .bc::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),transparent 60%)}
+      .bc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(35,35,31,.12)}
+      .bc:hover::after{opacity:1}
+      .bc-in{position:absolute;inset:0;padding:24px 26px;display:flex;flex-direction:column}
+      .bq-top{display:flex;align-items:center;gap:10px}
+      .bq-av{width:38px;height:38px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-style:italic;color:var(--ink);flex:none}
+      .bq-name{font-size:.8rem;color:var(--ink);line-height:1.4}
+      .bq-name .ck{display:inline-flex;width:14px;height:14px;border-radius:50%;background:var(--ink);color:var(--sheet);font-size:.55rem;align-items:center;justify-content:center;margin-left:5px;vertical-align:1px}
+      .bq-name small{display:block;color:var(--muted);font-size:.66rem}
+      .bq-stars{margin-left:auto;color:var(--accent-ink);font-size:.72rem;letter-spacing:.1em}
+      .bq-text{font-family:var(--serif);color:var(--ink);font-size:.92rem;line-height:1.95;margin:18px 0 0;flex:1;overflow:hidden}
+      .bq-text mark{color:inherit;background-image:linear-gradient(var(--accent),var(--accent));background-repeat:no-repeat;background-size:0% 100%;background-position:0 85%;background-color:transparent;padding:0 2px}
+      .bq-sig{font-family:var(--display);font-style:italic;color:var(--muted);font-size:.8rem;margin-top:10px}
+      .bq-tag{position:absolute;top:14px;right:16px;font-size:.58rem;letter-spacing:.2em;color:var(--muted);border:1px solid var(--line);padding:0 6px;border-radius:99px}
+      .bs-num{font-family:var(--display);font-size:clamp(2.6rem,5vw,4rem);color:var(--ink);line-height:1;margin-top:auto}
+      .bs-lab{font-size:.86rem;color:var(--ink);margin-top:10px}
+      .bs-sub{font-size:.7rem;color:var(--muted)}
+      .bc.ph .bc-in{padding:0}
+      .bp-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      .bp-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,18,14,.72),rgba(20,18,14,0) 55%)}
+      .bp-txt{position:absolute;left:24px;right:24px;bottom:22px;color:#fff}
+      .bp-txt b{display:block;font-family:var(--display);font-weight:400;font-size:1.3rem;line-height:1.3}
+      .bp-txt span{font-size:.74rem;opacity:.85}
+      .rv-nav{display:flex;align-items:center;gap:22px;margin-top:24px}
+      .rv-pg{font-family:var(--display);font-size:.9rem;color:var(--ink);min-width:4.5em}
+      .rv-dots{display:flex;gap:8px;align-items:center;flex:1}
+      .rv-dots button{width:8px;height:8px;min-height:0;border-radius:99px;border:none;background:var(--line);padding:0;transition:width .4s ease,background .4s}
+      .rv-dots button.on{width:30px;background:var(--ink)}
+      .rv-arrows{display:flex;gap:8px}
+      .rv-arrows button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-ink);background:none;color:var(--ink)}
+      .rv-arrows button:hover{background:var(--ink);color:var(--sheet)}
+      .rv-sample{font-size:.68rem;color:var(--warn);margin:14px 0 0}
+      @media (max-width:720px){.bento{height:1180px}.bc-in{padding:20px}.bq-text{font-size:.86rem}}
+      .groups{margin-top:6px}
+      .grp{margin-top:46px}
+      .grp-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line-ink);padding-bottom:12px}
+      .grp-head h3{margin:0;font-size:1.25rem;font-weight:400;color:var(--ink)}
+      .grp-head h3 em{font-family:var(--display);font-style:italic;font-size:.8rem;color:var(--muted);margin-left:.5em}
+      .grp-more,.grp-back{border:none;background:none;padding:0;color:var(--ink);font-size:.76rem;letter-spacing:.12em;text-decoration:underline;text-underline-offset:5px;min-height:2rem}
+      .grp .card{border-top:none;margin-top:18px}
+      @media (max-width:900px){.grp .grid:not(.g2)>.card:nth-child(3){display:none}}
+      @media (max-width:560px){.grp .g2>.card:nth-child(n+3){display:none}}
+      .g2 .card.wide .ph{aspect-ratio:16/9}
+      .grid.g2{grid-template-columns:repeat(2,1fr)}
+      @media (max-width:560px){.grid.g2{grid-template-columns:1fr}}
+      .faq-list{border-top:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+      .faq .qa{border-top:1px solid var(--line);padding:20px 0 22px}
+      .faq .qa h3{margin:0 0 8px;font-family:var(--serif);font-size:.92rem;font-weight:500;color:var(--ink);letter-spacing:.06em}
+      .faq .qa p{margin:0;font-size:.8rem;line-height:2;color:var(--body)}
+      .faq .qa a{color:var(--ink)}
+      @media (max-width:720px){.faq-list{grid-template-columns:1fr}}
+      .hero-show{position:relative;overflow:hidden}
+      .hero-show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:heroFade 18s infinite}
+      .hero-show img:first-child{position:relative}
+      .hero-show img:nth-child(1){object-position:30% 50%;animation-delay:0s}
+      .hero-show img:nth-child(2){object-position:40% 50%;animation-delay:6s}
+      .hero-show img:nth-child(3){object-position:45% 50%;animation-delay:12s}
+      @keyframes heroFade{0%{opacity:0;transform:scale(1)}6%{opacity:1}33%{opacity:1}40%{opacity:0;transform:scale(1.06)}100%{opacity:0}}
+      @media (prefers-reduced-motion: reduce){.hero-show img{animation:none}.hero-show img:first-child{opacity:1}}
+      .rv-src{margin:14px 0 0;font-size:.72rem}.rv-src a{color:var(--ink)}
+      .ordbtns{position:absolute;left:10px;top:10px;display:flex;gap:4px;z-index:3}
+      .ordbtns span{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);color:#23231f;display:flex;align-items:center;justify-content:center;font-size:.9rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+      .ordbtns span:hover{background:#23231f;color:#fff}
+      .ord-msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#23231f;color:#fff;padding:10px 18px;font-size:.8rem;z-index:9999}
+      .card.offhome{opacity:.45;position:relative}
+      .card.offhome::before{content:"首頁不顯示・點「看全部」才看得到";position:absolute;left:0;right:0;top:0;z-index:4;background:#23231f;color:#fff;font-size:.66rem;letter-spacing:.08em;padding:6px 10px;text-align:center}
+      .card.offhome:hover{opacity:.8}
+      /* ===== 手機：作品提前、篩選收合、首圖縮短 ===== */
+      @media (max-width:720px){
+        main#top{display:flex;flex-direction:column}
+        main#top>*{order:10}
+        main#top>.hero{order:1}
+        main#top>.in:has(#catalog){order:2}
+        main#top>.in:has(#reviews){order:3}
+        main#top>.in:has(.strip){order:4}
+        main#top>.in:has(#approach){order:5}
+        main#top>.in:has(#faq){order:6}
+        main#top>.in:has(#contact){order:7}
+        .hero-img{aspect-ratio:4/3;max-height:46vh;overflow:hidden}
+        .hero-show img:first-child{height:100%}
+        .hero-txt{padding-top:22px!important;padding-bottom:26px!important}
+        .hero-txt .info-rows{display:none}
+        .catalog{padding-top:34px!important}
+        .filters{display:none;margin-top:14px}
+        .filters.open{display:block}
+        .ftoggle{display:inline-flex!important}
+      }
+      .ftoggle{display:none;align-items:center;gap:6px;margin-top:12px;border:1px solid var(--line-ink);background:none;color:var(--ink);padding:8px 16px;font-size:.74rem;letter-spacing:.14em;min-height:2.4rem}
+      @media (max-width:560px){.card .no{display:none}.card,.grp .card{padding:10px 0 18px;margin-top:10px}.card .body{padding-top:12px;gap:4px}.card .desc{line-height:1.8}.price-row{margin-top:8px;padding-top:8px}.actions{margin-top:8px}}
+</style>
+  </head>
+  <body>
+    <div id="intro" aria-hidden="true"><img src="img/logo_mark.png" alt=""><span class="intro-line"></span></div>
+    <div class="sheet">
+      <div class="topbar">
+        <div class="in topbar-in">
+          <a class="brand" href="#top" aria-label="Chichi's Flower 沓沓日花"><img src="img/logo_mark.png" alt="沓沓日花 Chichi's Flower" /></a>
+          <nav class="topnav" aria-label="頁面導覽">
+            <a href="#approach">關於</a>
+            <a href="#catalog">作品</a>
+            <a href="#faq">訂購須知</a>
+            <a href="#contact">聯絡</a>
+          </nav>
+        </div>
+      </div>
+
+      <main id="top">
+        <!-- ===== Hero：左圖右文 ===== -->
+        <section class="hero">
+          <figure class="hero-img hero-show">
+            <img src="img/hero_wall.jpg" alt="灰泥牆前的藍白花藝，窗光斜照" />
+            <img src="img/hero_lichen.jpg" alt="山裡逆光的地衣枝條" />
+            <img src="img/hero_pine.jpg" alt="陽光下的針葉近景" />
+          </figure>
+          <div class="hero-txt">
+            <p class="hi">After work,<br />take some <em>flowers</em><br />home with you.</p>
+            <h1>下班後，也能帶一束花回家</h1>
+            <p class="lead">高雄火車站旁的深夜花店，<br />花束、捧花與開幕花禮，依場合現做。</p>
+            <div class="hero-cta"><a class="cta solid" href="https://line.me/R/ti/p/@210xbsna?oat_content=url&amp;ts=07040331" target="_blank" rel="noopener">LINE 訂購</a><a class="cta" href="#catalog">看作品</a></div>
+            <div class="info-rows">
+              <div class="info-row"><span class="k">Hours</span><span><b>週二–週五 19:00–22:00</b>・週六 13:00–17:00</span></div>
+              <div class="info-row"><span class="k">Place</span><span>高雄火車站旁</span></div>
+              <div class="info-row"><span class="k">Order</span><span><a href="https://line.me/R/ti/p/@210xbsna?oat_content=url&amp;ts=07040331" target="_blank" rel="noopener">LINE <b>@210xbsna</b></a>・<a href="https://ig.me/m/chichis_flower" target="_blank" rel="noopener">IG <b>@chichis_flower</b></a>・訂購</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 中段小字欄（UNO strip） ===== -->
+        <div class="in">
+          <div class="strip rule">
+            <div>
+              <h3>More things <em>about the shop</em></h3>
+              <p>晚上開門，花材跟著季節走，每一束都不太一樣。</p>
+            </div>
+            <figure>
+              <img src="img/ig_vase1111.jpg" alt="陽台光影下的紫色系瓶花" loading="lazy" />
+              <figcaption>Daily — 日常瓶花</figcaption>
+            </figure>
+            <div>
+              <h3>How to <em>order</em></h3>
+              <p>告訴我們場合、預算和日期，其餘交給我們。<br />建議提前 3–5 天預訂。</p>
+            </div>
+            <figure class="down">
+              <img src="img/ig_market1123.jpg" alt="市集花台上的海膽紫薊與藍玫瑰" loading="lazy" />
+              <figcaption>Market — 市集花台</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- ===== 客人評價 Bento ===== -->
+        <div class="in">
+          <section class="rv rule" id="reviews">
+            <div class="rv-head">
+              <div>
+                <p class="kicker">Reviews <span class="zh">・ 客人說</span></p>
+                <h2>收到花的人怎麼說</h2>
+              </div>
+              <div class="rv-sum">
+                <div class="avs" aria-hidden="true"><span>C</span><span>E</span><span>K</span><span>A</span><span>+4</span></div>
+                <div class="rv-score"><b id="rvAvg">0.0</b><span class="stars" aria-label="五顆星">★★★★★</span><small>共 <span id="rvCnt">0</span> 則評價</small></div>
+              </div>
+            </div>
+            <div class="bento" id="bento" aria-live="polite">
+              <article class="bc"><div class="bc-in"></div></article>
+              <article class="bc"><div class="bc-in"></div></article>
+              <article class="bc"><div class="bc-in"></div></article>
+              <article class="bc"><div class="bc-in"></div></article>
+              <article class="bc"><div class="bc-in"></div></article>
+            </div>
+            <div class="rv-nav">
+              <span class="rv-pg" id="rvPg">01 / 03</span>
+              <div class="rv-dots" id="rvDots"></div>
+              <div class="rv-arrows"><button id="rvPrev" aria-label="上一頁">←</button><button id="rvNext" aria-label="下一頁">→</button></div>
+            </div>
+            <p class="rv-src"><a href="https://maps.google.com/?cid=13170479933051677374" target="_blank" rel="noopener">在 Google 地圖看全部評論 →</a></p>
+          </section>
+        </div>
+
+        <!-- ===== Approach：左圖右文 ===== -->
+        <div class="in">
+          <section class="approach rule" id="approach">
+            <figure>
+              <img src="img/ig_wreath1111.jpg" alt="藍紫刺芹聖誕花圈掛在鏡前" loading="lazy" />
+              <figcaption>Christmas — 聖誕花圈</figcaption>
+            </figure>
+            <div>
+              <p class="kicker">Our Approach <span class="zh">・ 訂花方式</span></p>
+              <h2>Let's meet<br />where <em>you are</em></h2>
+              <p class="zh-sub">花，會到你所在的地方</p>
+              <p>婚禮、開幕、節慶與企業佈置，先聊聊日期和場地。</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- ===== 作品目錄 ===== -->
+        <div class="in">
+          <section class="catalog rule" id="catalog">
+            <div class="cat-head">
+              <h2>挑一束花</h2>
+              <p>喜歡就訂購，花材依季節調整。</p>
+              <button class="ftoggle" type="button" onclick="this.parentNode.nextElementSibling.classList.toggle('open');this.textContent=this.parentNode.nextElementSibling.classList.contains('open')?'收起篩選 ▴':'篩選・搜尋 ▾'">篩選・搜尋 ▾</button>
+            </div>
+            <div class="filters">
+              <div class="frow scroll"><span class="flabel">類型</span><span id="typePills"></span></div>
+              <div class="frow scroll" id="sizeRow" hidden><span class="flabel">尺寸</span><span id="sizePills"></span></div>
+              <p class="szhint" id="szhint" hidden>S 小花束 750 起・M 中花束 1,200 起・L 大花束 2,500 起・XL 3,500 以上</p>
+              <div class="frow scroll"><span class="flabel">色系</span><span id="colorPills"></span></div>
+              <div class="frow tools">
+                <input type="search" id="q" placeholder="搜尋品名、花材…" aria-label="搜尋品名或花材" />
+                <select id="priceSel" aria-label="價格區間"><option value="">全部價格</option><option value="0-1500">1,500 以下</option><option value="1500-3000">1,500–3,000</option><option value="3000-6000">3,000–6,000</option><option value="6000-999999">6,000 以上</option></select>
+                <select id="sortSel" aria-label="排序"><option value="rec">排序：精選</option><option value="date">最新</option><option value="pa">價格低到高</option><option value="pd">價格高到低</option></select>
+                <button class="toggle" id="photoToggle" aria-pressed="true">只看有照片</button>
+              </div>
+            </div>
+            <div class="stats" id="stats" hidden></div>
+            <p class="count-line" id="countLine"></p>
+            <div class="grid" id="grid"></div>
+            <div class="empty" id="emptyBox" hidden>沒有符合的品項，換個篩選條件試試，或直接用 LINE、IG 告訴我們想要的花。</div>
+          </section>
+        </div>
+
+        <!-- ===== 訂購須知 FAQ ===== -->
+        <div class="in">
+          <section class="faq rule" id="faq">
+            <h2>訂購須知</h2>
+            <div class="faq-list">
+              <div class="qa"><h3>怎麼訂購？</h3><p>透過 LINE 或 IG 告訴我們場合、預算和取花日期。一般花禮建議提前 3–5 天預訂。</p></div>
+              <div class="qa"><h3>怎麼付款？</h3><p>確認款式和金額後，會提供轉帳資訊，全額付款後即完成預訂。</p></div>
+              <div class="qa"><h3>可以隨時自取嗎？</h3><p>可以，<b>自取不受營業時間限制</b>。前一天告訴我們預計到店時間，會提供臨時密碼，到了就能自行進門取花。地點請看 <a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AB%98%E9%9B%84%E5%B8%82%E4%B8%89%E6%B0%91%E5%8D%80%E5%BB%BA%E5%9C%8B%E4%B8%89%E8%B7%AF46%E5%B7%B717-7%E8%99%9F" target="_blank" rel="noopener">Google 地圖</a>。</p></div>
+              <div class="qa"><h3>有配送嗎？</h3><p>大高雄地區可配送，滿 NT$2,500 免運，未滿酌收運費 NT$250。</p></div>
+              <div class="qa"><h3>可以改期或取消嗎？</h3><p>取花日 7 天前可改期一次。已付款項恕不退還，可折抵下次訂購。</p></div>
+              <div class="qa"><h3>關於花材與成品</h3><p>每一件作品皆為當日手作。花材為自然生長的植物，花朵大小、開花程度與色澤，會因季節與花市到貨而有所差異。作品依確認的配色、風格與花量製作；指定花材若當期缺貨，將以相近色系與質感的花材替換，維持整體風格。最終成品以雙方確認的內容為準。</p></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ===== 收尾聯絡 ===== -->
+        <div class="in">
+          <section class="talk rule" id="contact">
+            <p class="kicker">Contact <span class="zh">・ 聯絡我們</span></p>
+            <h2>Let's talk about flowers</h2>
+            <p class="zh-title">聊 聊 你 想 要 的 花</p>
+            <p>想送花、想佈置，或先問問價格，都歡迎聯絡我們。</p>
+            <div class="talk-actions">
+              <a class="btn-solid" href="https://line.me/R/ti/p/@210xbsna?oat_content=url&amp;ts=07040331" target="_blank" rel="noopener">LINE 聯絡我們</a>
+              <a class="btn-solid alt" href="https://ig.me/m/chichis_flower" target="_blank" rel="noopener">IG 聯絡我們</a>
+              <a class="u-link" href="#catalog">先看作品目錄</a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="rule">
+        <div class="in">
+          <div class="foot-grid">
+            <div>
+              <h3>About</h3>
+              <p>高雄火車站旁的深夜花店。</p>
+            </div>
+            <div>
+              <h3>Hours</h3>
+              <ul>
+                <li>週二–週五 19:00–22:00</li>
+                <li>週六 13:00–17:00</li>
+                <li>地點：高雄火車站旁・<a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AB%98%E9%9B%84%E5%B8%82%E4%B8%89%E6%B0%91%E5%8D%80%E5%BB%BA%E5%9C%8B%E4%B8%89%E8%B7%AF46%E5%B7%B717-7%E8%99%9F" target="_blank" rel="noopener">Google 地圖</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Contact</h3>
+              <ul>
+                <li>Instagram：<a href="https://www.instagram.com/chichis_flower" target="_blank" rel="noopener">@chichis_flower</a></li>
+                <li>LINE：<a href="https://line.me/R/ti/p/@210xbsna?oat_content=url&amp;ts=07040331" target="_blank" rel="noopener">@210xbsna</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    
+    <dialog id="dlg">
+      <div class="dlg-in">
+        <button class="x" id="dlgClose" aria-label="關閉">✕</button>
+        <h3 id="dlgTitle">詢問</h3>
+        <p class="note" id="dlgPrice"></p>
+        <p style="margin:8px 0 6px">把下面訊息複製起來，貼到 LINE 或 IG 傳給我們，就能幫你確認花材與取花時間：</p>
+        <textarea id="dlgText" readonly></textarea>
+        <div class="dlg-actions">
+          <button class="btn-solid" id="copyBtn">複製訊息</button>
+          <a class="btn" href="https://line.me/R/ti/p/@210xbsna?oat_content=url&amp;ts=07040331" target="_blank" rel="noopener">去 LINE</a>
+          <a class="btn" href="https://ig.me/m/chichis_flower" target="_blank" rel="noopener">去 IG</a>
+        </div>
+        <p class="note" id="copyMsg" style="min-height:1.3em"></p>
+      </div>
+    </dialog>
+    <dialog id="dlv"></dialog>
+    <dialog id="cdlg"><div class="dlg-in"><h3 id="ctitle">調整裁切</h3><div class="cframe" id="cframe"><img id="cimg" alt=""></div>
+      <div class="cpick" id="cpick"></div><p class="note">選封面照片，拖曳移動位置，滑桿放大縮小</p>
+      <div class="crow"><span class="note">縮放</span><input type="range" id="cz" min="1" max="3" step="0.01" value="1"></div>
+      <div class="dlg-actions"><button class="btn" id="creset">還原</button><button class="btn" id="ccancel">取消</button><button class="btn-solid" id="csave">儲存</button></div><p class="note" id="cstat"></p></div></dialog>
+
+    <script>window.__DATA__=[{"id": "B1025", "type": "捧花", "name": "秋日自然系捧花", "date": "2025-10", "color": "粉橘", "flowers": "台灣欒樹、火鶴、白色非洲菊、千日紅與自然枝材，拉菲草收尾", "price": 3000, "unit": "束 起", "desc": "台灣欒樹、火鶴、白色非洲菊、千日紅與自然枝材，拉菲草收尾", "img": "img/B1025_1.jpg", "imgs": ["img/B1025_2.jpg"], "rank": 68, "pub": true}, {"id": "F0123a", "type": "花束", "name": "奶油粉白大花束", "date": "2026-01", "color": "粉白", "flowers": "粉玫瑰、康乃馨與蕾絲花，白色包裝", "price": 2500, "unit": "束 起", "desc": "粉玫瑰、康乃馨與蕾絲花，白色包裝", "img": "img/F0123a_1.jpg", "imgs": ["img/F0123a_2.jpg"], "size": "L", "rank": 50, "pub": true}, {"id": "F0209b", "type": "花束", "name": "粉色系玫瑰大花束", "date": "2026-02", "color": "粉", "flowers": "粉玫瑰、康乃馨、粉色菊花與乒乓菊，粉色包裝", "price": 2500, "unit": "束 起", "desc": "粉玫瑰、康乃馨、粉色菊花與乒乓菊，粉色包裝", "img": "img/F0209b_1.jpg", "imgs": ["img/F0209b_2b.jpg"], "size": "L", "rank": 52, "pub": true}, {"id": "F0509a", "type": "花束", "name": "粉白薄荷綠花束", "date": "2026-05", "color": "粉白", "flowers": "粉玫瑰、白桔梗、非洲菊與火鶴葉，薄荷綠包裝", "price": 1200, "unit": "束 起", "desc": "粉玫瑰、白桔梗、非洲菊與火鶴葉，薄荷綠包裝", "img": "img/F0509a_1.jpg", "imgs": ["img/F0509a_2.jpg"], "size": "M", "rank": 53, "pub": true}, {"id": "F0509b", "type": "花束", "name": "粉紫自然大花束", "date": "2026-05", "color": "粉紫", "flowers": "非洲菊、粉桔梗、玫瑰與尤加利，淡紫緞帶", "price": 2500, "unit": "束 起", "desc": "非洲菊、粉桔梗、玫瑰與尤加利，淡紫緞帶", "img": "img/F0509b_1.jpg", "imgs": ["img/F0509b_2.jpg"], "size": "L", "rank": 54, "pub": true}, {"id": "F0509c", "type": "花束", "name": "藍粉色系大花束", "date": "2026-05", "color": "藍粉", "flowers": "藍色飛燕草、藍染桔梗、海膽紫薊與粉玫瑰", "price": 2500, "unit": "束 起", "desc": "藍色飛燕草、藍染桔梗、海膽紫薊與粉玫瑰", "img": "img/F0509c_1.jpg", "imgs": ["img/F0509c_2.jpg"], "size": "L", "rank": 55, "pub": true}, {"id": "F1111a", "type": "花束", "name": "Tiffany 藍桔梗花束", "date": "2025-11", "color": "藍", "flowers": "藍染桔梗與白桔梗", "price": 2500, "unit": "束 起", "desc": "藍染桔梗與白桔梗", "img": "img/F1111a_1.jpg", "imgs": ["img/F1111a_2.jpg"], "size": "L", "rank": 56, "pub": true}, {"id": "F1111b", "type": "花束", "name": "奶茶色玫瑰花束", "date": "2025-11", "color": "白", "flowers": "奶茶色玫瑰與白桔梗，白色包裝", "price": 2500, "unit": "束 起", "desc": "奶茶色玫瑰與白桔梗，白色包裝", "img": "img/F1111b_1.jpg", "size": "L", "rank": 57, "pub": true}, {"id": "C0502", "type": "胸花", "name": "粉紫系自然胸花", "date": "2026-05", "color": "粉紫", "flowers": "玫瑰、桔梗、康乃馨、海膽紫薊與洋甘菊，米白緞帶（共 5 款）", "price": 350, "unit": "個", "desc": "玫瑰、桔梗、康乃馨、海膽紫薊與洋甘菊，米白緞帶（共 5 款）", "img": "img/C0502_1.jpg", "imgs": ["img/C0502_2.jpg", "img/C0502_3r.jpg"], "rank": 58, "pub": true}, {"id": "P0607b", "type": "花籃", "name": "天堂鳥文心蘭盆花", "date": "2026-06", "color": "黃白", "flowers": "天堂鳥、文心蘭、白玫瑰、粉玫瑰與帝王花", "price": 2000, "unit": "盆 起", "desc": "天堂鳥、文心蘭、白玫瑰、粉玫瑰與帝王花", "img": "img/P0607b_full.jpg", "imgs": ["img/P0607b_nocard.jpg"], "rank": 61, "pub": true}, {"id": "P0607c", "type": "花籃", "name": "綠色火鶴盆花", "date": "2026-06", "color": "綠", "flowers": "綠色火鶴、石斛蘭、乒乓菊與羊齒蕨", "price": 2000, "unit": "盆 起", "desc": "綠色火鶴、石斛蘭、乒乓菊與羊齒蕨", "img": "img/P0607c_nocard.jpg", "imgs": ["img/P0607c_full.jpg"], "rank": 62, "pub": true}, {"id": "P0410a", "type": "花籃", "name": "繽紛牡丹菊盆花", "date": "2026-04", "color": "繽紛", "flowers": "牡丹菊、紫玫瑰、非洲菊、火鶴、百合與百合竹", "price": 2000, "unit": "盆 起", "desc": "牡丹菊、紫玫瑰、非洲菊、火鶴、百合與百合竹", "img": "img/P0410a.jpg", "imgs": ["img/P0410a_2.jpg"], "rank": 63, "pub": true}, {"id": "P0410b", "type": "花籃", "name": "繽紛長型桌上盆花", "date": "2026-04", "color": "繽紛", "flowers": "牡丹菊、非洲菊、蘭花、水仙百合與百合竹", "price": 2000, "unit": "盆 起", "desc": "牡丹菊、非洲菊、蘭花、水仙百合與百合竹", "img": "img/P0410b.jpg", "rank": 64, "pub": true}, {"id": "P0330", "type": "花籃", "name": "紅色系牡丹菊盆花", "date": "2026-03", "color": "紅", "flowers": "牡丹菊、康乃馨、非洲菊、金杖球與尤加利", "price": 2000, "unit": "盆 起", "desc": "牡丹菊、康乃馨、非洲菊、金杖球與尤加利", "img": "img/P0330.jpg", "imgs": ["img/P0330_2.jpg"], "rank": 65, "pub": true}, {"id": "P0302", "type": "花籃", "name": "鵝黃自然盆花", "date": "2026-03", "color": "黃", "flowers": "黃玫瑰、非洲菊、白桔梗、文心蘭、金杖球與千穗谷", "price": 2000, "unit": "盆 起", "desc": "黃玫瑰、非洲菊、白桔梗、文心蘭、金杖球與千穗谷", "img": "img/P0302.jpg", "imgs": ["img/P0302_2.jpg"], "rank": 66, "pub": true}, {"id": "P0301", "type": "花籃", "name": "白綠火鶴盆花", "date": "2026-03", "color": "白綠", "flowers": "綠色火鶴、白繡球、蕙蘭、文心蘭與金杖球", "price": 2000, "unit": "盆 起", "desc": "綠色火鶴、白繡球、蕙蘭、文心蘭與金杖球", "img": "img/P0301.jpg", "imgs": ["img/P0301_2.jpg"], "rank": 67, "pub": true}, {"id": "B1215", "type": "捧花", "name": "藍白系捧花", "date": "2026-12", "color": "藍白", "flowers": "白玫瑰、藍色康乃馨、乒乓菊、滿天星、飛燕草", "price": 2800, "unit": "束", "desc": "藍色康乃馨、白玫瑰與乒乓菊，滿天星點綴，藍白緞帶", "img": "img/B1215_hold2.jpg", "imgs": ["img/B1215_vase2.jpg", "img/B1215_table.jpg"], "rank": 24.5, "pub": true}, {"id": "D1215", "type": "佈置", "name": "場地佈置・藍白桌花", "date": "2026-12", "color": "藍白", "flowers": "白色桔梗、藍色康乃馨、雛菊、針葉", "price": 5000, "unit": "件", "desc": "藍白與純白兩座大型桌花，桔梗、康乃馨、雛菊搭配針葉與白色枝材", "img": "img/D1215_pair_hq.jpg", "imgs": ["img/D1215_blue.jpg"], "rank": 43.5, "pub": true}, {"id": "O003", "type": "花束", "name": "粉色玫瑰花束", "date": "2026-08", "color": "粉", "price": 2500, "unit": "件", "desc": "進口粉橘玫瑰、康乃馨與非洲菊，白色霧面包裝", "img": "img/hq_O003.jpg", "size": "L", "rank": 12, "pub": true}, {"id": "O004", "type": "花束", "name": "黃色鬱金香花束", "date": "2026-08", "price": 3500, "unit": "件", "desc": "黃色鬱金香，白色包裝", "img": "img/hq_O004.jpg", "size": "XL", "rank": 8, "pub": true}, {"id": "O008", "type": "花籃", "name": "紫色系牡丹菊盆花", "date": "2026-08", "color": "紫粉", "price": 4000, "unit": "盆", "desc": "紫色牡丹菊、玫瑰與康乃馨", "img": "img/hq_O008.jpg", "rank": 39, "pub": true}, {"id": "O009", "type": "花籃", "name": "新婚祝賀盆花", "date": "2026-08", "color": "粉", "price": 4000, "unit": "盆", "desc": "粉色玫瑰、桔梗、新娘花與臘梅", "img": "img/hq_O009.jpg", "imgs": ["img/hq_O009_hold.jpg"], "rank": 41, "pub": true}, {"id": "O022", "type": "花束", "name": "淡紫白花束", "date": "2026-09", "color": "紫白", "price": 1500, "unit": "件", "desc": "白桔梗、非洲菊與小花，淡紫包裝緞帶", "img": "img/hq_O022.jpg", "imgs": ["img/hq_O022_hold.jpg"], "size": "M", "rank": 14, "pub": true}, {"id": "O024", "type": "佈置", "name": "SOULIFE 熱帶風格佈置", "date": "2026-09", "color": "熱帶", "price": 3000, "unit": "件", "desc": "天堂鳥、文心蘭與漂流木的戶外 DJ 台佈置", "img": "img/hq2_D0920_1.jpg", "imgs": ["img/hq2_D0920_2.jpg", "img/hq2_D0920_3.jpg", "img/hq2_D0920_4.jpg"], "rank": 46, "pub": true}, {"id": "O025", "type": "花束", "name": "紫粉色系繽紛花束", "date": "2026-10", "color": "繽紛", "price": 2000, "unit": "件", "desc": "粉紫黃色系，繽紛活潑", "img": "img/ig_promo1.jpg", "imgs": ["img/hq_promo1.jpg"], "size": "M", "rank": 6, "pub": true}, {"id": "O026", "type": "花束", "name": "紫色系繽紛花束", "date": "2026-10", "color": "繽紛", "price": 2000, "unit": "件", "desc": "粉紫黃色系，繽紛活潑", "img": "img/ig_promo2.jpg", "imgs": ["img/hq_promo2.jpg"], "size": "M", "rank": 9, "pub": true}, {"id": "O035", "type": "佈置", "name": "成炘展覽攤位佈置", "date": "2026-11", "color": "藍白", "price": 6100, "unit": "件", "desc": "高雄國際金融展攤位：藍白高花瓶插與金色高腳杯花", "img": "img/O035_n1.jpg", "imgs": ["img/O035_n2.jpg"], "rank": 44, "pub": true}, {"id": "O037", "type": "花束", "name": "黃白乒乓菊花束", "date": "2026-11", "color": "黃白", "price": 750, "unit": "件", "desc": "白桔梗、黃乒乓菊，奶油白包裝", "img": "img/hq_O037.jpg", "size": "S", "rank": 22, "pub": true}, {"id": "O041", "type": "花束", "name": "進口藍玫瑰花束", "date": "2026-11", "color": "藍白", "price": 2200, "unit": "件", "desc": "藍玫瑰、海膽紫薊與白桔梗，奶茶色包裝", "img": "img/O_bluerose1121.jpg", "imgs": ["img/hq_O041_hold.jpg"], "size": "M", "rank": 13, "pub": true}, {"id": "O042", "type": "花束", "name": "粉橘白花束", "date": "2026-11", "color": "粉橘白", "price": 1000, "unit": "件", "desc": "粉橘玫瑰配白桔梗，霧白包裝", "img": "img/O042_main.jpg", "imgs": ["img/bq_peach.jpg"], "size": "S", "rank": 20, "pub": true}, {"id": "O047a", "type": "高架花籃", "name": "藍白蝴蝶蘭垂墜款", "date": "2026-12", "color": "藍白", "flowers": "蝴蝶蘭、繡球、白玫瑰、桔梗", "price": 7200, "unit": "支", "desc": "藍白色系，花量飽滿，適合開幕", "img": "img/hq_O047a.jpg", "rank": 33, "pub": true}, {"id": "O047b", "type": "高架花籃", "name": "白綠蝴蝶蘭款高架花籃", "date": "2026-12", "color": "白綠", "flowers": "蝴蝶蘭、棉花、棕櫚扇、尤加利", "price": 6000, "unit": "支", "desc": "白色蝴蝶蘭垂墜，搭配棉花與乾燥棕櫚扇", "img": "img/hq_O047b.jpg", "rank": 35, "pub": true}, {"id": "W004", "type": "高架花籃", "name": "藍色牡丹菊款", "date": "2026-03", "color": "藍白", "flowers": "染藍牡丹菊、乒乓菊、桔梗、蝴蝶蘭", "price": 7200, "unit": "支", "desc": "藍白噴色，花面大，十多種花材堆疊", "img": "img/hq_W004.jpg", "rank": 34, "pub": true}, {"id": "W005", "type": "高架花籃", "name": "藍白款", "date": "2026-03", "color": "藍白", "flowers": "染藍牡丹菊、康乃馨、玫瑰、桔梗", "price": 14400, "unit": "對", "desc": "藍白色系一對", "img": "img/fx_W005.jpg", "rank": 36, "pub": true}, {"id": "W006", "type": "高架花籃", "name": "紫色款", "date": "2026-03", "color": "紫粉", "flowers": "牡丹菊、萬代蘭、康乃馨、紫霧玫瑰", "price": 13000, "unit": "對", "desc": "紫粉色系一對（單支 6,500）", "img": "img/hq_W006.jpg", "rank": 37, "pub": true}, {"id": "W007", "type": "高架花籃", "name": "綠白款", "date": "2026-03", "color": "白綠", "flowers": "白菊、白康乃馨、翡翠白玫瑰、火鶴", "price": 13000, "unit": "對", "desc": "綠白色系一對（單支 6,500）", "img": "img/hq_W007.jpg", "rank": 38, "pub": true}, {"id": "W010", "type": "捧花", "name": "白黃色系捧花", "date": "2026-04", "color": "白黃", "flowers": "桔梗、文心蘭、雛菊", "price": 3000, "unit": "束", "desc": "白黃自然捧花", "img": "img/hq_W010.jpg", "imgs": ["img/W010_d1.jpg", "img/W010_d2.jpg"], "rank": 31, "pub": true}, {"id": "W022", "type": "花束", "name": "紫色系大花束", "date": "2026-02", "color": "紫粉", "flowers": "桔梗、玫瑰、海芋、香豌豆", "price": 4000, "unit": "束", "desc": "紫粉色系大花束", "img": "img/hq_W022.jpg", "size": "XL", "rank": 10, "pub": true}, {"id": "W034", "type": "節慶", "name": "聖誕樹 L", "date": "2025-12", "color": "綠", "flowers": "雪松、松果", "price": 2990, "unit": "棵", "desc": "手作聖誕樹", "img": "img/xmas_tree.jpg", "rank": 48, "pub": true}, {"id": "W035", "type": "節慶", "name": "新年花禮 L（金盆）", "date": "2026-01", "color": "紅黃紫", "flowers": "牡丹菊、火鶴、雲南菊、石斛蘭", "price": 2480, "unit": "盆", "desc": "金盆紅繩新年花禮 H60×W50", "img": "img/hq_W035.jpg", "imgs": ["img/newyear_LM.jpg"], "rank": 4, "pub": true}, {"id": "W036", "type": "節慶", "name": "新年花禮 M（綠盆）", "date": "2026-01", "color": "紅黃紫", "flowers": "牡丹菊、雲南菊、小菊、石斛蘭", "price": 1580, "unit": "盆", "desc": "綠盆細繩新年花禮 H45×W40", "img": "img/newyear_LM.jpg", "rank": 5, "pub": true}, {"id": "W027", "type": "花籃", "name": "開幕盆花（紅粉）", "date": "2026-08", "color": "紅粉", "flowers": "乒乓菊、康乃馨、玫瑰、腎藥蘭、羊齒蕨與百合竹", "price": 4000, "unit": "盆", "desc": "紅粉色系開幕盆花", "img": "img/hq_W027c.jpg", "imgs": ["img/hq_W027b.jpg", "img/hq_W027.jpg"], "rank": 42, "pub": true}, {"id": "N_pinkbasket1030", "type": "花籃", "name": "粉紅桔梗盆花", "date": "2026-10", "price": 2200, "unit": "盆", "desc": "粉桔梗與橘紅色水仙百合", "img": "img/N_pinkpot_v.jpg", "imgs": ["img/hq_N_pink.jpg"], "rank": 43, "pub": true}, {"id": "N_purple2", "type": "花籃", "name": "粉紫色系牡丹菊盆花", "flowers": "紫色牡丹菊、玫瑰與紅牡丹菊", "price": 4000, "unit": "盆", "desc": "紫色牡丹菊、玫瑰與紅牡丹菊", "img": "img/hq_N_purple2.jpg", "rank": 40, "pub": true}, {"id": "B_heart", "type": "捧花", "name": "粉色心形捧花", "flowers": "粉繡球、玫瑰與彎曲線條枝材", "price": 4500, "unit": "束", "desc": "粉繡球、玫瑰與彎曲線條枝材", "img": "img/hq_B_heart.jpg", "imgs": ["img/B_heart_d1.jpg"], "rank": 25, "pub": true}, {"id": "B_white", "type": "捧花", "name": "純白系捧花", "flowers": "白色陸蓮、鬱金香、海芋與松蟲草", "price": 3000, "unit": "束", "desc": "白色陸蓮、鬱金香、海芋與松蟲草", "img": "img/B_white_d2.jpg", "imgs": ["img/hq_B_white.jpg", "img/B_white_d1.jpg"], "rank": 26, "pub": true}, {"id": "B_red", "type": "捧花", "name": "酒紅系捧花", "flowers": "紅玫瑰、非洲菊、海芋與海膽紫薊", "price": 3000, "unit": "束", "desc": "紅玫瑰、非洲菊、海芋與海膽紫薊", "img": "img/hq_B_red.jpg", "imgs": ["img/B_red_d1.jpg"], "rank": 30, "pub": true}, {"id": "B_yellow", "type": "捧花", "name": "鵝黃線條捧花", "flowers": "黃色海芋、陸蓮、乒乓菊與彎曲線條", "price": 3000, "unit": "束", "desc": "黃色海芋、陸蓮、乒乓菊與彎曲線條", "img": "img/hq_B_yellow.jpg", "imgs": ["img/B_yellow_d1.jpg"], "rank": 27, "pub": true}, {"id": "B_whiteyellow", "type": "捧花", "name": "白黃自然捧花", "flowers": "白桔梗、黃色蝴蝶陸蓮、水仙百合、瑪格麗特與文心蘭", "price": 3000, "unit": "束", "desc": "白桔梗、黃色蝴蝶陸蓮、水仙百合、瑪格麗特與文心蘭", "img": "img/hq_B_whiteyellow.jpg", "imgs": ["img/B_wy_d1.jpg", "img/B_wy_d2.jpg"], "rank": 28, "pub": true}, {"id": "B_pink", "type": "捧花", "name": "粉白色系自然捧花", "flowers": "粉玫瑰、白火鶴、非洲菊與風鈴草", "price": 3000, "unit": "束", "desc": "粉玫瑰、白火鶴、非洲菊與風鈴草", "img": "img/hq_B_pink.jpg", "imgs": ["img/B_pink_d1.jpg", "img/B_pink_d2.jpg"], "rank": 29, "pub": true}, {"id": "L_dahlia", "type": "花束", "name": "酒紅大理花大花束", "flowers": "大理花、紫鬱金香與雪柳", "price": 2500, "unit": "束 起", "desc": "大理花、紫鬱金香與雪柳", "img": "img/hq_L_dahlia.jpg", "size": "L", "rank": 11, "pub": true}, {"id": "L_tulip", "type": "花束", "name": "橘黃鬱金香大花束", "flowers": "橘黃鬱金香、日本白色小飛燕與桔梗", "price": 4500, "unit": "束", "desc": "橘黃鬱金香、日本白色小飛燕與桔梗", "img": "img/L_tulip_main.jpg", "imgs": ["img/L_tulip_d1.jpg", "img/L_tulip_d2.jpg", "img/hq_L_tulip.jpg"], "size": "XL", "rank": 7, "pub": true}, {"id": "L_white", "type": "花束", "name": "白綠火鶴大花束", "flowers": "白火鶴、非洲菊與紙莎草", "price": 1500, "unit": "束", "desc": "白火鶴、非洲菊與紙莎草", "img": "img/hq_L_white.jpg", "size": "L", "rank": 19, "pub": true}, {"id": "M_lilac", "type": "花束", "name": "淡紫粉中花束", "flowers": "紫玫瑰、乒乓菊與白雪果", "price": 750, "unit": "束 起", "desc": "紫玫瑰、乒乓菊與白雪果", "img": "img/hq_M_lilac.jpg", "size": "M", "rank": 21, "pub": true}, {"id": "M_white", "type": "花束", "name": "白粉自然中花束", "flowers": "白火鶴、粉桔梗與洋甘菊", "price": 1200, "unit": "束 起", "desc": "白火鶴、粉桔梗與洋甘菊", "img": "img/hq_M_white.jpg", "size": "M", "rank": 16, "pub": true}, {"id": "M_anth", "type": "花束", "name": "白綠火鶴中花束", "flowers": "白火鶴、非洲菊與咖啡色火鶴", "price": 1200, "unit": "束 起", "desc": "白火鶴、非洲菊與咖啡色火鶴", "img": "img/hq_M_anth.jpg", "size": "M", "rank": 18, "pub": true}, {"id": "M_pink", "type": "花束", "name": "粉玫瑰中花束", "flowers": "粉玫瑰、康乃馨與洋甘菊", "price": 1200, "unit": "束 起", "desc": "粉玫瑰、康乃馨與洋甘菊", "img": "img/hq_M_pink.jpg", "size": "M", "rank": 17, "pub": true}, {"id": "S_pinklilac", "type": "花束", "name": "粉紅桔梗小花束", "flowers": "粉桔梗、非洲菊與文心蘭", "price": 750, "unit": "束 起", "desc": "粉桔梗、非洲菊與文心蘭", "img": "img/hq_S_pinklilac.jpg", "size": "S", "rank": 24, "pub": true}, {"id": "D0426", "type": "佈置", "name": "成炘開幕佈置", "date": "2026-04", "unit": "場", "desc": "入口背板、落地花、高腳花架與胸花，藍白粉橘色系", "img": "img/D0426_n1.jpg", "imgs": ["img/D0426_n2.jpg", "img/D0426_n3.jpg", "img/D0426_n4.jpg", "img/D0426_n5.jpg"], "rank": 45, "pub": true}, {"id": "D0620", "type": "佈置", "name": "SOULIFE 店內佈置", "date": "2026-06", "unit": "場", "desc": "酒紅康乃馨、蘭花與小白菊的桌上瓶花", "img": "img/hq_D0620_4.jpg", "imgs": ["img/hq_D0620_3.jpg", "img/hq_D0620_2.jpg"], "rank": 47, "pub": true}, {"id": "X26_tree", "type": "節慶", "name": "聖誕樹", "date": "2026-11", "price": 3090, "unit": "棵", "desc": "手作聖誕樹", "img": "img/xmas_tree.jpg", "rank": 3, "pub": true}, {"id": "X26_wreath", "type": "節慶", "name": "聖誕花圈", "date": "2026-11", "price": 2290, "unit": "個", "desc": "雪松、海膽紫薊、松果與銅鈴，米白緞帶", "img": "img/hq_X26_wreath.jpg", "imgs": ["img/ig_wreath1111.jpg"], "rank": 1, "pub": true}, {"id": "X26_mini", "type": "節慶", "name": "聖誕小樹", "date": "2026-11", "price": 1190, "unit": "棵", "desc": "雪松葉材、Merry Christmas 小牌，木片底座", "img": "img/hq_X26_minitree.jpg", "imgs": ["img/hq_X26_minitree2.jpg", "img/hq_X26_table.jpg"], "rank": 2, "pub": true}, {"id": "CS0426", "type": "胸花", "name": "藍白永生花胸花", "date": "2026-04", "color": "藍白", "flowers": "永生玫瑰、繡球、金色果實", "price": 400, "unit": "個", "desc": "藍色與白色永生玫瑰、深藍繡球、金色果實與白緞帶", "img": "img/hq_C4.jpg", "imgs": ["img/hq_C3.jpg", "img/hq_C2.jpg"], "rank": 32, "pub": true}, {"id": "B1208", "type": "花束", "name": "粉白桔梗生日花束", "date": "2026-12", "color": "粉白", "flowers": "粉桔梗、白桔梗、白色非洲菊", "price": 1250, "unit": "束", "desc": "粉白桔梗配白色非洲菊，奶茶色與乾燥玫瑰色雙層包裝", "img": "img/hq_B1208_2.jpg", "imgs": ["img/B1208_front.jpg"], "size": "M", "rank": 15, "pub": true}];</script>
+    <script>
+{
+const D=window.__DATA__;
+const SITE="https://zasaeve.github.io/chichi-site/";const wid=id=>'w-'+String(id).replace(/[^A-Za-z0-9]/g,'-');
+const st={size:'全部',type:'全部',color:'全部',q:'',price:'',sort:'rec',internal:false,onlyph:true};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n==null||n===''?'—':Number(n).toLocaleString('zh-TW');
+const mg=()=>null;
+const colorKey=c=>{if(!c)return'其他';for(const k of['白綠','藍','紫','粉','黃','紅','綠','暖','熱帶','白'])if(c.includes(k))return k;return'其他'};
+const types=['全部','花束','高架花籃','花籃','捧花','節慶','佈置'];
+const sizes=['全部','S','M','L','XL'];
+const colors=['全部',...new Set(D.filter(d=>d.pub).map(d=>colorKey(d.color)))];
+function pillRow(el,values,key){el.innerHTML=values.map((v,i)=>`<button class="pill" data-v="${esc(v)}" aria-pressed="${v===st[key]}">${esc(v)}</button>`).join('')}
+function drawPills(){pillRow($('#typePills'),types,'type');pillRow($('#sizePills'),sizes,'size');pillRow($('#colorPills'),colors,'color')}
+[['#typePills','type'],['#sizePills','size'],['#colorPills','color']].forEach(([s,k])=>$(s).addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;st[k]=b.dataset.v;if(k==='type')st.size='全部';drawPills();render()}));
+const pool=()=>D.filter(d=>st.internal||(d.pub&&!(d.price!=null&&d.price<750&&d.type!=='胸花')));
+function list(){
+ let r=pool();
+ if(st.onlyph)r=r.filter(d=>d.img);
+ if(st.type!=='全部')r=r.filter(d=>d.type===st.type||(st.type==='捧花'&&d.type==='胸花'));
+ if(st.type==='花束'&&st.size!=='全部')r=r.filter(d=>d.size===st.size);
+ if(st.color!=='全部')r=r.filter(d=>colorKey(d.color)===st.color);
+ if(st.q){const q=st.q.toLowerCase();r=r.filter(d=>[d.name,d.flowers,d.desc,''].join(' ').toLowerCase().includes(q))}
+ if(st.price){const[a,b]=st.price.split('-').map(Number);r=r.filter(d=>d.price!=null&&d.price>=a&&d.price<b&&!(d.type==='佈置'&&!st.internal))}
+ const s={rec:(a,b)=>rk(a)-rk(b)||(b.date||'0').localeCompare(a.date||'0'),date:(a,b)=>(b.date||'0').localeCompare(a.date||'0'),pa:(a,b)=>(a.price??1e9)-(b.price??1e9),pd:(a,b)=>(b.price??-1)-(a.price??-1)}[st.sort];
+ return r.sort(s)}
+const unitTxt=u=>String(u||'').replace(/\s*起$/,'');
+const isFrom=d=>/起$/.test(d.unit||'');
+const priceHTML=d=>{if(d.type==='佈置'&&!st.internal)return '<span class="price ask">依場地與規模報價</span>';
+ if(d.price==null)return '<span class="price ask">詢價</span>';
+ return `<span class="price">NT$ ${fmt(d.price)} <small>／${esc(unitTxt(d.unit))}${isFrom(d)?' 起':''}</small></span>`};
+const priceTxt=d=>(d.type==='佈置'||d.price==null)?'價格依花材與規格確認':`NT$ ${fmt(d.price)}／${unitTxt(d.unit)}${isFrom(d)?' 起':''}`;
+let CROP={"B_heart": {"img": "img/hq_B_heart.jpg", "x": 50, "y": 50, "z": 1.23}, "L_blue": {"img": "img/hq_L_blue.jpg", "x": 51, "y": 57.6, "z": 1.03}, "N_pinkbasket1030": {"img": "img/N_pinkpot_v.jpg", "x": 53.9, "y": 99, "z": 1.18}, "N_purple2": {"img": "img/hq_N_purple2.jpg", "x": 17.4, "y": 50.9, "z": 1}, "N_purple2405": {"img": "img/N_purple2405.jpg", "x": 41.8, "y": 52.3, "z": 1.25}, "O008": {"img": "img/hq_O008.jpg", "x": 37.2, "y": 49.8, "z": 1.07}, "O009": {"img": "img/hq_O009.jpg", "x": 61.7, "y": 49.2, "z": 1.05}, "O022": {"img": "img/hq_O022.jpg", "x": 64.5, "y": 0, "z": 1.03}, "O025": {"img": "img/hq_promo1.jpg", "x": 91.5, "y": 57.9, "z": 1.3}, "O026": {"img": "img/ig_promo2.jpg", "x": 58.6, "y": 68.5, "z": 1.05}, "O037": {"img": "img/hq_O037.jpg", "x": 26.3, "y": 44, "z": 1.06}, "O047a": {"img": "img/hq_O047a.jpg", "x": 45.6, "y": 49.6, "z": 1.27}, "O047b": {"img": "img/hq_O047b.jpg", "x": 43.9, "y": 50.1, "z": 1}, "W023": {"img": "img/bouquet_blue.jpg", "x": 54.8, "y": 49.8, "z": 1.17}, "W027": {"img": "img/hq_W027c.jpg", "x": 53.7, "y": 67.8, "z": 1.34}},DB=null,cropOK=false,ORDER={"B1208": 15, "B1215": 26, "B_heart": 27, "B_pink": 24, "B_red": 30, "B_white": 28, "B_whiteyellow": 25, "B_yellow": 29, "CS0426": 32, "D0426": 46, "D0620": 48, "D1215": 44, "L_dahlia": 11, "L_tulip": 8, "L_white": 19, "M_anth": 18, "M_lilac": 21, "M_pink": 17, "M_white": 16, "N_pinkbasket1030": 43, "N_purple2": 42, "O003": 12, "O004": 9, "O008": 41, "O009": 39, "O022": 14, "O024": 47, "O025": 7, "O026": 6, "O035": 45, "O037": 22, "O041": 13, "O042": 20, "O047a": 33, "O047b": 34, "S_pinklilac": 23, "W004": 35, "W005": 36, "W006": 37, "W007": 38, "W010": 31, "W022": 10, "W027": 40, "W034": 49, "W035": 4, "W036": 5, "X26_mini": 2, "X26_tree": 3, "X26_wreath": 1};const EDIT=location.hash==='#edit';
+const rk=d=>ORDER[d.id]??d.rank??999;
+const EDITON=()=>(typeof EDIT!=='undefined'?EDIT:st.internal)&&cropOK;
+const tg=t=>({'胸花':'捧花'}[t]||t);
+async function moveItem(id,dir){
+ const all=pool().slice().sort((a,b)=>rk(a)-rk(b)||(b.date||'0').localeCompare(a.date||'0'));
+ const i=all.findIndex(d=>d.id===id);if(i<0)return;
+ let j=i+dir;while(j>=0&&j<all.length&&tg(all[j].type)!==tg(all[i].type))j+=dir;
+ if(dir==='top'){j=all.findIndex(d=>tg(d.type)===tg(all[i].type))}
+ if(j<0||j>=all.length||j===i)return;
+ const [it]=all.splice(i,1);all.splice(j,0,it);
+ const ranks={};all.forEach((d,k)=>ranks[d.id]=k+1);ORDER=ranks;render();
+ try{await DB.doc('order/main').set({ranks})}catch(e){alertBox('排序沒有存成功，請再試一次')}}
+function alertBox(t){let b=document.getElementById('ordMsg');if(!b){b=document.createElement('div');b.id='ordMsg';b.className='ord-msg';document.body.appendChild(b)}b.textContent=t;b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>b.hidden=true,2500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;e.stopPropagation();const [id,d]=b.dataset.mv.split('|');moveItem(id,d==='top'?'top':+d)},true);
+const pics=d=>[d.img,...(d.imgs||[])].filter(Boolean);
+const cover=d=>{const c=CROP[d.id];return c&&pics(d).includes(c.img)?c.img:d.img};
+function cropStyle(d){const c=CROP[d.id];if(!c||!pics(d).includes(c.img))return '';return ` style="object-position:${+c.x}% ${+c.y}%;transform-origin:${+c.x}% ${+c.y}%;--z:${+c.z}"`}
+function card(d,i){
+ const m=mg(d);const no=String((typeof i==='number'?i:pool().findIndex(x=>x.id===d.id))+1).padStart(2,'0');
+ const spec=[d.type,colorKey(d.color),d.flowers?d.flowers.split('、')[0]:''].filter(Boolean).join(' ・ ');
+ const ph=d.img?`<div class="ph" data-open="${esc(d.id)}"><img src="${esc(cover(d))}" alt="${esc(d.name)}" loading="lazy"${cropStyle(d)}>${EDIT&&cropOK?`<span class="cropbtn" data-crop="${esc(d.id)}" role="button" tabindex="0">裁切</span>`:''}${EDITON()?`<span class="ordbtns"><span role="button" data-mv="${esc(d.id)}|top" title="移到分類第一">⤒</span><span role="button" data-mv="${esc(d.id)}|-1" title="往前">←</span><span role="button" data-mv="${esc(d.id)}|1" title="往後">→</span></span>`:''}</div>`
+  :`<div class="ph"><div class="noph"><span class="ini">${esc(d.name.charAt(0))}</span><span class="small">Photograph<br>coming soon<br>實拍請見 IG</span></div></div>`;
+ return `<article class="card${d.type==='佈置'?' wide':''}">${ph}<div class="body">
+  <div class="no">N° ${no} — ${esc(spec)}</div>
+  <h3>${esc(d.name)}${d.size?`<span class="size">${esc(d.size)}</span>`:''}</h3>
+  <p class="desc">${esc(d.desc||d.flowers||'')}</p>
+  <div class="price-row">${priceHTML(d)}</div>
+  <div class="actions"><button class="btn" data-ask="${esc(d.id)}">訂購</button><button class="ig-link" style="border:none;background:none;padding:0" data-open="${esc(d.id)}">看細節</button></div>
+ </div></article>`}
+function stats(){$('#stats').hidden=true}
+const GROUPS=[{t:'當季花禮',en:'Seasonal',types:['節慶']},{t:'花束',en:'Bouquets',types:['花束']},{t:'婚禮捧花',en:'Bridal',types:['捧花','胸花']},{t:'開幕高架花籃',en:'Grand Opening',types:['高架花籃']},{t:'祝賀盆花',en:'Arrangements',types:['花籃']},{t:'空間佈置',en:'Styling',types:['佈置']}];
+const grouped=()=>!st.internal&&st.type==='全部'&&st.color==='全部'&&!st.q&&!st.price;
+function render(){const fb=st.type==='花束';$('#sizeRow').hidden=!fb;$('#szhint').hidden=!fb;stats();
+ const r=list();$('#emptyBox').hidden=r.length>0;
+ if(grouped()){const gs=GROUPS.map(g=>({...g,items:r.filter(d=>g.types.includes(d.type))})).filter(g=>g.items.length);
+  $('#countLine').innerHTML=`${gs.length} 個分類・共 <b>${r.length}</b> 件作品`;
+  $('#grid').className='groups';
+  $('#grid').innerHTML=gs.map(g=>`<section class="grp"><div class="grp-head"><h3>${esc(g.t)} <em>${esc(g.en)}</em></h3><button class="grp-more" data-type="${esc(g.types[0])}">看全部 ${g.items.length} 件 →</button></div><div class="grid${g.types[0]==='佈置'?' g2':''}">${(EDITON()?g.items:g.items.slice(0,g.types[0]==='佈置'?4:3)).map((d,k)=>k>=(g.types[0]==='佈置'?4:3)?card(d).replace('<article class="card','<article class="card offhome'):card(d)).join('')}</div></section>`).join('');return}
+ $('#grid').className='grid'+(st.type==='佈置'?' g2':'');
+ $('#countLine').innerHTML=`共 <b>${r.length}</b> 件作品${st.type!=='全部'?'　<button class="grp-back" data-type="全部">← 回到全部分類</button>':''}`;
+ $('#grid').innerHTML=r.map(card).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(!b)return;st.type=b.dataset.type;st.size='全部';drawPills();render();$('#catalog').scrollIntoView({behavior:'smooth'})});
+function openDetail(id){
+ const d=D.find(x=>x.id===id);if(!d)return;const m=mg(d);
+ const G=[cover(d),...pics(d).filter(p=>p!==cover(d))].filter(Boolean);
+ $('#dlv').innerHTML=`<div class="dv"><div class="gal">${G.length?`<img id="mainph" src="${esc(G[0])}" alt="${esc(d.name)}">`:''}${G.length>1?`<div class="thumbs">${G.map((u,i)=>`<button class="th${i?'':' on'}" data-src="${esc(u)}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>`:''}</div>
+ <div class="txt"><p class="kicker">${esc(d.type)}</p><h3>${esc(d.name)}${d.size?` <span style="font-family:var(--display);font-style:italic;font-weight:400;color:var(--muted)">${esc(d.size)}</span>`:''}</h3>
+ ${d.desc?`<p class="desc" style="margin:0;font-size:.76rem">${esc(d.desc)}</p>`:''}
+ <div class="price-row">${priceHTML(d)}</div>
+ <dl><dt>Colour</dt><dd>${esc(d.color||'—')}</dd><dt>Flowers</dt><dd>${esc(d.flowers||'—')}</dd></dl>
+ <div class="actions"><button class="btn" data-ask="${esc(d.id)}">訂購</button></div>
+ </div></div><button class="x" aria-label="關閉">✕</button>`;
+ $('#dlv').showModal()}
+function openAsk(id){const d=D.find(x=>x.id===id);if(!d)return;
+ $('#dlgTitle').textContent=d.name;$('#dlgPrice').textContent=priceTxt(d);
+ $('#dlgText').value=`你好，我想詢問「${d.name}」${d.size?`（${d.size}）`:''}，\n作品網址：${SITE}#${wid(d.id)}\n希望取花日期：\n場合／預算：\n謝謝！`;$('#copyMsg').textContent='';$('#dlg').showModal()}
+document.addEventListener('click',e=>{
+ const cb=e.target.closest('[data-crop]');if(cb){e.stopPropagation();openCrop(cb.dataset.crop);return}
+ const a=e.target.closest('[data-ask]');if(a){if($('#dlv').open)$('#dlv').close();openAsk(a.dataset.ask);return}
+ const o=e.target.closest('[data-open]');if(o){openDetail(o.dataset.open);return}});
+$('#dlv').addEventListener('click',e=>{const t=e.target.closest('.th');if(t){$('#mainph').src=t.dataset.src;document.querySelectorAll('.th').forEach(b=>b.classList.toggle('on',b===t));return}if(e.target.closest('.x')||e.target.id==='dlv')$('#dlv').close()});
+$('#dlgClose').addEventListener('click',()=>$('#dlg').close());
+$('#copyBtn').addEventListener('click',()=>{const t=$('#dlgText');t.select();const done=()=>{$('#copyMsg').textContent='已複製，去 LINE 或 IG 貼上就可以傳了。'};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(done,()=>{document.execCommand('copy');done()});else{document.execCommand('copy');done()}});
+$('#q').addEventListener('input',e=>{st.q=e.target.value.trim();render()});
+$('#priceSel').addEventListener('change',e=>{st.price=e.target.value;render()});
+$('#sortSel').addEventListener('change',e=>{st.sort=e.target.value;render()});
+$('#photoToggle').addEventListener('click',function(){st.onlyph=!st.onlyph;this.setAttribute('aria-pressed',st.onlyph);render()});
+drawPills();render();
+const goHash=()=>{const h=location.hash.slice(1);if(!/^w-/.test(h))return;const d=D.find(x=>wid(x.id)===h);if(d)openDetail(d.id)};addEventListener('hashchange',goHash);goHash();
+let CE=null;
+function cApply(){const im=$('#cimg');im.style.objectPosition=`${CE.x}% ${CE.y}%`;im.style.transformOrigin=`${CE.x}% ${CE.y}%`;im.style.transform=`scale(${CE.z})`}
+function openCrop(id){const d=D.find(x=>x.id===id);if(!d||!d.img)return;const c=CROP[id];const ok=c&&pics(d).includes(c.img);
+ CE={id,img:ok?c.img:d.img,x:ok?+c.x:50,y:ok?+c.y:50,z:ok?+c.z:1,def:d.img};
+ const pk=$('#cpick');pk.replaceChildren(...pics(d).map(p=>{const b=document.createElement('button');b.type='button';b.className='cp'+(p===CE.img?' on':'');b.dataset.src=p;const i=document.createElement('img');i.src=p;i.alt='';b.appendChild(i);return b}));
+ $('#ctitle').textContent='調整裁切・'+d.name;$('#cimg').src=CE.img;$('#cz').value=CE.z;$('#cstat').textContent='';cApply();$('#cdlg').showModal()}
+(()=>{const f=$('#cframe');let p=null;
+ f.addEventListener('pointerdown',e=>{p={x:e.clientX,y:e.clientY};f.setPointerCapture(e.pointerId)});
+ f.addEventListener('pointermove',e=>{if(!p||!CE)return;const w=f.clientWidth,h=f.clientHeight,k=1.4/CE.z;
+  CE.x=Math.max(0,Math.min(100,CE.x-(e.clientX-p.x)/w*100*k));CE.y=Math.max(0,Math.min(100,CE.y-(e.clientY-p.y)/h*100*k));p={x:e.clientX,y:e.clientY};cApply()});
+ f.addEventListener('pointerup',()=>p=null);f.addEventListener('pointercancel',()=>p=null);
+ $('#cpick').addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b)return;CE.img=b.dataset.src;CE.x=50;CE.y=50;CE.z=1;$('#cz').value=1;$('#cimg').src=CE.img;document.querySelectorAll('#cpick .cp').forEach(x=>x.classList.toggle('on',x===b));cApply()});
+ $('#cz').addEventListener('input',e=>{CE.z=+e.target.value;cApply()});
+ $('#ccancel').addEventListener('click',()=>$('#cdlg').close());
+ $('#creset').addEventListener('click',()=>{CE.img=CE.def;$('#cimg').src=CE.img;document.querySelectorAll('#cpick .cp').forEach(x=>x.classList.toggle('on',x.dataset.src===CE.img));CE.x=50;CE.y=50;CE.z=1;$('#cz').value=1;cApply()});
+ $('#csave').addEventListener('click',async()=>{if(!DB)return;$('#cstat').textContent='儲存中…';
+  const v={x:+CE.x.toFixed(1),y:+CE.y.toFixed(1),z:+CE.z.toFixed(2),img:CE.img};
+  try{if(v.x===50&&v.y===50&&v.z===1&&v.img===CE.def)await DB.doc('crops/'+CE.id).delete();else await DB.doc('crops/'+CE.id).set(v);
+   if(v.z===1&&v.x===50&&v.y===50&&v.img===CE.def)delete CROP[CE.id];else CROP[CE.id]=v;render();$('#cdlg').close()}
+  catch(err){$('#cstat').textContent='儲存失敗，請再試一次'}});
+})();
+(async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db');if(!db)return;DB=db;
+ let ok=false;try{const u=await claude.use('user');ok=true}catch(e){}
+ db.collection('order').onSnapshot(s=>{const m=s.docs.find(x=>x.id==='main');ORDER=m?(m.data().ranks||{}):{};render()},()=>{});
+ db.collection('crops').onSnapshot(s=>{const n={};s.docs.forEach(x=>{n[x.id]=x.data()});CROP=n;cropOK=true;render()},()=>{})}catch(e){}})();
+}
+</script>
+    <script src="js/gsap.min.js"></script>
+    <script>
+/* ===== Logo 開場（每次瀏覽階段播一次） ===== */
+(()=>{const el=document.getElementById('intro');if(!el)return;
+ let seen=false;try{seen=sessionStorage.getItem('introSeen')==='1'}catch(e){}
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(seen||reduce||!window.gsap){el.remove();return}
+ try{sessionStorage.setItem('introSeen','1')}catch(e){}
+ const tl=gsap.timeline({onComplete:()=>el.remove()});
+ tl.fromTo('#intro img',{clipPath:'inset(0 100% 0 0)',opacity:1,x:-12},{clipPath:'inset(0 0% 0 0)',x:0,duration:1.4,ease:'power2.inOut'})
+   .fromTo('#intro .intro-line',{scaleX:0},{scaleX:1,duration:.7,ease:'power2.out'},'-=.5')
+   .to(el,{opacity:0,duration:.5,delay:.6});
+ el.addEventListener('click',()=>tl.progress(1));
+})();
+
+/* ===== 評價 Bento ===== */
+(()=>{const box=document.getElementById('bento');if(!box||!window.gsap)return;
+ const cards=[...box.querySelectorAll('.bc')];
+ // 版面：[x,y,w,h]（0–1）
+ const L={
+  A:[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,.333,.5],[.333,.5,.334,.5],[.667,.5,.333,.5]],
+  B:[[0,0,.34,1],[.34,0,.33,.5],[.67,0,.33,.5],[.34,.5,.33,.5],[.67,.5,.33,.5]],
+  C:[[0,0,.333,.45],[.333,0,.334,.45],[.667,0,.333,.45],[0,.45,.6,.55],[.6,.45,.4,.55]]};
+ const M={
+  A:[[0,0,1,.22],[0,.22,1,.27],[0,.49,.5,.17],[0,.66,1,.34],[.5,.49,.5,.17]],
+  B:[[0,0,1,.32],[0,.32,1,.2],[0,.52,.5,.17],[0,.69,1,.31],[.5,.52,.5,.17]],
+  C:[[0,0,1,.18],[0,.18,1,.14],[0,.32,1,.18],[0,.5,1,.3],[0,.8,1,.2]]};
+ // 以下為 Google 地圖真實評論（2026/12/15 擷取，節錄原文）
+ const P=[
+  {lay:'A',bg:'--rv-bg1',c:[
+   {t:'q',av:'C',name:'champion',role:'Google 評論・4 個月前',text:'只要有送花的需求我都會找老闆娘。每次跟她溝通完，<mark>最後做出來的成品都比我原本想像的還要好看</mark>，完全不用擔心想像跟成品有落差。'},
+   {t:'p',img:'img/B1215_hold2.jpg',title:'藍白捧花',text:'依婚紗與場地配色'},
+   {t:'s',num:5,suf:'.0',lab:'Google 評分',sub:'8 則評論・全部五星'},
+   {t:'q',av:'S',name:'諺Steven',role:'Google 評論・5 個月前',text:'<mark>可依照喜好客製，完全符合需求</mark>。'},
+   {t:'q',av:'A',name:'啊欸不是',role:'Google 評論・1 個月前',text:'<mark>花非常漂亮</mark>～'}]},
+  {lay:'B',bg:'--rv-bg2',c:[
+   {t:'q',av:'E',name:'ELLEN',role:'Google 評論・5 個月前',text:'老闆會先跟我確認參考照片裡哪些花不會出現在花束裡，避免到時候收到花束時感到落差！不管是準備送人或是為自己訂束花，<mark>能遇上細心有美感的好店家</mark>，真的太值得推薦了。'},
+   {t:'q',av:'A',name:'Amber Wu',role:'Google 評論・1 年前',text:'<mark>別於其他花店的選花跟配色</mark>，超級喜歡。'},
+   {t:'s',num:22,suf:':00',lab:'營業到晚上十點',sub:'週二至週五 19:00 開門'},
+   {t:'q',av:'劉',name:'劉豪萱',role:'Google 評論・1 年前',text:'上過老師的聖誕花圈課後就很喜歡，<mark>沒想到還可以客製需求</mark>！'},
+   {t:'p',img:'img/D1215_pair_hq.jpg',title:'場地佈置',text:'依空間與光線配置花量'}]},
+  {lay:'C',bg:'--rv-bg3',c:[
+   {t:'q',av:'周',name:'周宸軒',role:'Google 評論・花藝課程',text:'選材一點都不馬虎，<mark>耐心教學指導且美感極佳</mark>。'},
+   {t:'s',num:8,suf:'',lab:'則 Google 評論',sub:'每一則都是五顆星'},
+   {t:'q',av:'K',name:'莊凱傑Kurt Chuang',role:'Google 評論・5 個月前',text:'把預算告知後，就全權交給店家安排，<mark>意外的得到花藝師提出很喜歡的想法</mark>。'},
+   {t:'q',av:'C',name:'champion',role:'Google 評論・4 個月前',text:'從朋友結婚的捧花、交換小花束到長輩生日花束，<mark>價格也很公道</mark>，甚至朋友看到還會問我是哪一間。'},
+   {t:'p',img:'img/ig_trees1111.jpg',title:'聖誕小樹課程',text:'一起做一棵自己的聖誕樹'}]}];
+ const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const html=d=>d.t==='q'?`<span class="bq-tag">Google</span><div class="bq-top"><span class="bq-av">${esc(d.av)}</span><div class="bq-name">${esc(d.name)}<span class="ck">✓</span><small>${esc(d.role)}</small></div></div><p class="bq-text">${d.text}</p><div class="bq-stars">★★★★★</div><div class="bq-sig">— ${esc(d.name)}</div>`
+  :d.t==='s'?`<div class="bs-num"><span class="n" data-to="${d.num}">0</span>${esc(d.suf)}</div><div class="bs-lab">${esc(d.lab)}</div><div class="bs-sub">${esc(d.sub)}</div>`
+  :`<img class="bp-img" src="${esc(d.img)}" alt="${esc(d.title)}" loading="lazy"><div class="bp-shade"></div><div class="bp-txt"><b>${esc(d.title)}</b><span>${esc(d.text)}</span></div>`;
+ let cur=0,busy=false,paused=false,timer=null;
+ const mob=()=>innerWidth<=720;
+ const rect=(r)=>{const W=box.clientWidth,H=box.clientHeight,g=mob()?10:14;return{left:r[0]*W+g/2,top:r[1]*H+g/2,width:r[2]*W-g,height:r[3]*H-g}};
+ const layOf=i=>(mob()?M:L)[P[i].lay];
+ function fill(i){P[i].c.forEach((d,k)=>{const c=cards[k];c.classList.toggle('ph',d.t==='p');c.querySelector('.bc-in').innerHTML=html(d)})}
+ function inAnim(i){const items=cards.map(c=>[...c.querySelector('.bc-in').children]).flat();
+  const tl=gsap.timeline();
+  tl.fromTo(items,{y:18,opacity:0},{y:0,opacity:1,duration:.5,stagger:.035,ease:'power2.out'});
+  tl.to(box.querySelectorAll('mark'),{backgroundSize:'100% 100%',duration:.8,ease:'power2.inOut',stagger:.12},'-=.2');
+  box.querySelectorAll('.n').forEach(n=>{const o={v:0};tl.to(o,{v:+n.dataset.to,duration:1.2,ease:'power2.out',onUpdate:()=>n.textContent=Math.round(o.v)},'<')});
+  return tl}
+ function place(i,dur){layOf(i).forEach((r,k)=>gsap.to(cards[k],{...rect(r),duration:dur,delay:dur?k*.05:0,ease:'power3.inOut'}));
+  gsap.to(cards,{backgroundColor:getComputedStyle(document.documentElement).getPropertyValue(P[i].bg).trim(),duration:dur||0})}
+ const dots=document.getElementById('rvDots');
+ dots.innerHTML=P.map((_,i)=>`<button aria-label="第 ${i+1} 頁"></button>`).join('');
+ function ui(i){document.getElementById('rvPg').textContent=`${String(i+1).padStart(2,'0')} / ${String(P.length).padStart(2,'0')}`;[...dots.children].forEach((b,k)=>b.classList.toggle('on',k===i))}
+ function go(n){if(busy||n===cur)return;busy=true;const items=cards.map(c=>[...c.querySelector('.bc-in').children]).flat();
+  gsap.timeline({onComplete:()=>{busy=false}})
+   .to(items,{y:-16,opacity:0,duration:.35,stagger:.02,ease:'power2.in'})
+   .add(()=>{place(n,.8)})
+   .add(()=>{fill(n);ui(n);cur=n;gsap.set(cards.map(c=>[...c.querySelector('.bc-in').children]).flat(),{opacity:0});inAnim(n)},'+=.75')}
+ const next=()=>go((cur+1)%P.length),prev=()=>go((cur-1+P.length)%P.length);
+ function arm(){clearInterval(timer);timer=setInterval(()=>{if(!paused&&!document.hidden)next()},6000)}
+ document.getElementById('rvNext').onclick=()=>{next();arm()};document.getElementById('rvPrev').onclick=()=>{prev();arm()};
+ dots.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go([...dots.children].indexOf(b));arm()});
+ const sec=document.getElementById('reviews');sec.addEventListener('mouseenter',()=>paused=true);sec.addEventListener('mouseleave',()=>paused=false);
+ cards.forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+ addEventListener('resize',()=>place(cur,0));
+ fill(0);place(0,0);ui(0);gsap.set(cards.map(c=>[...c.querySelector('.bc-in').children]).flat(),{opacity:0});
+ // 進入視窗才開始：首頁動畫＋分數跳動
+ let started=false;new IntersectionObserver((es,ob)=>{if(!es[0].isIntersecting||started)return;started=true;ob.disconnect();
+  inAnim(0);const a={v:0};gsap.to(a,{v:5,duration:1.4,ease:'power2.out',onUpdate:()=>document.getElementById('rvAvg').textContent=a.v.toFixed(1)});
+  const b={v:0};gsap.to(b,{v:8,duration:1.4,ease:'power2.out',onUpdate:()=>document.getElementById('rvCnt').textContent=Math.round(b.v)});arm()},{threshold:.25}).observe(sec);
+})();
+    </script>
+  </body>
+</html>
