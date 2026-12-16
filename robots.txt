@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chichisflower.com/sitemap.xml
