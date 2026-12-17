@@ -438,13 +438,19 @@
       @property --rv-bg2{syntax:'<color>';inherits:true;initial-value:#f6f0d4}
       @property --rv-bg3{syntax:'<color>';inherits:true;initial-value:#f1ece3}
       :root{--lamp-t:1.3s;transition:--outer var(--lamp-t) ease,--sheet var(--lamp-t) ease,--sheet2 var(--lamp-t) ease,--ink var(--lamp-t) ease,--body var(--lamp-t) ease,--muted var(--lamp-t) ease,--faint var(--lamp-t) ease,--line var(--lamp-t) ease,--line-ink var(--lamp-t) ease,--rv-bg1 var(--lamp-t) ease,--rv-bg2 var(--lamp-t) ease,--rv-bg3 var(--lamp-t) ease}
-      html.night{--outer:#0d0c0a;--sheet:#14130f;--sheet2:#1b1914;--ink:#ebe5d4;--body:#c2bcab;--muted:#a19b89;--faint:#7e7866;--line:#2f2c24;--line-ink:#ebe5d4;--rv-bg1:#1b1914;--rv-bg2:#211e16;--rv-bg3:#1e1b16;color-scheme:dark}
+      html.night{--outer:#0d0c0a;--sheet:#14130f;--sheet2:#1b1914;--ink:#ebe5d4;--body:#c2bcab;--muted:#a19b89;--faint:#7e7866;--line:#2f2c24;--line-ink:#ebe5d4;--rv-bg1:#1b1914;--rv-bg2:#211e16;--rv-bg3:#1e1b16;--accent:#6e5c1d;--accent-soft:#2b2618;--accent-ink:#e3c66a;color-scheme:dark}
       img{transition:filter var(--lamp-t) ease}
       html.night img{filter:grayscale(.85) brightness(.62) contrast(.95)}
       html.night .brand img,html.night #intro img{filter:invert(1) brightness(.92)}
       html.night .sheet{box-shadow:none}
       .hero{position:relative}
       #intro{display:none}
+      .gotop{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:45;width:46px;height:46px;min-height:0;border-radius:50%;border:1px solid var(--line-ink);background:color-mix(in srgb,var(--sheet) 88%,transparent);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0;backdrop-filter:blur(6px);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s ease,transform .3s ease,background .2s}
+      .gotop.show{opacity:1;transform:none;pointer-events:auto}
+      .gotop:hover{background:var(--ink);color:var(--sheet)}
+      .gotop svg{width:18px;height:18px}
+      @media (max-width:560px){.gotop{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:44px;height:44px}}
+      @media (prefers-reduced-motion: reduce){.gotop{transition:none}}
       .lamp{position:absolute;top:0;right:22px;z-index:6;width:80px;height:154px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
       .lamp:focus-visible{outline:1px dashed var(--ink);outline-offset:4px}
       .lamp .sw{position:absolute;inset:0;transform-origin:50% 0;animation:lampSwing 5s ease-in-out infinite}
@@ -469,6 +475,7 @@
   </head>
   <body>
     <div id="lampGlow" aria-hidden="true"></div>
+    <button class="gotop" id="gotop" type="button" aria-label="回到頂端" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
     <div id="intro" aria-hidden="true"><img src="img/logo_mark.png" alt=""><span class="intro-line"></span></div>
     <div class="sheet">
       <div class="topbar">
@@ -771,6 +778,13 @@ const goHash=()=>{const h=location.hash.slice(1);if(!/^w-/.test(h))return;const 
 </script>
     <script src="js/gsap.min.js"></script>
     <script>
+/* ===== 回到頂端 ===== */
+(()=>{const b=document.getElementById('gotop');if(!b)return;let on=false;
+ const f=()=>{const v=scrollY>600;if(v!==on){on=v;b.classList.toggle('show',v);b.tabIndex=v?0:-1}};
+ addEventListener('scroll',f,{passive:true});f();
+ b.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});document.querySelector('.brand')?.focus({preventScroll:true})});
+})();
+
 /* ===== 開燈／關燈 ===== */
 (()=>{const btn=document.getElementById('lamp'),glow=document.getElementById('lampGlow'),d=document.documentElement;if(!btn)return;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let timer=null;
