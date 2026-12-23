@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light">
+<title>送你一束花｜沓沓日花</title>
+<meta name="description" content="從沓沓日花的作品裡挑花，親手綁一束，寫上想說的話，傳給你想念的人。">
+<link rel="canonical" href="https://chichisflower.com/bouquet/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="沓沓日花"><meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="送你一束花"><meta property="og:description" content="挑幾朵花，親手綁一束，傳給你想念的人。"><meta property="og:url" content="https://chichisflower.com/bouquet/">
+<meta property="og:image" content="https://chichisflower.com/bouquet/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.ico"><link rel="apple-touch-icon" href="../img/logo_ig.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=LXGW+WenKai+TC&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-C1JMFTWDNF"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-C1JMFTWDNF",{page_location:location.origin+location.pathname+location.search})</script>
+</head><body>
+<div id="app">
+  <header><a class="brand" href="../" aria-label="回沓沓日花首頁"><img src="../img/logo_mark.png" alt="沓沓日花 Chichi's Flower" width="678" height="228"></a>
+    <ol id="steps"><li>挑花</li><li>包裝</li><li>寫卡片</li></ol></header>
+  <main>
+    <section id="stage" aria-label="你的花束">
+      <canvas id="cv" width="1080" height="1440" tabindex="0" role="img" aria-label="花束畫面，還沒有花"></canvas>
+      <p id="hint">點一朵花，或把花拖來這裡</p>
+      <div id="edit" role="group" aria-label="調整這朵花" hidden>
+        <button data-e="ccw" aria-label="向左轉"><svg viewBox="0 0 24 24"><path d="M4 5v5h5"/><path d="M4.6 10A8 8 0 1 1 4 13"/></svg></button>
+        <button data-e="cw" aria-label="向右轉"><svg viewBox="0 0 24 24"><path d="M20 5v5h-5"/><path d="M19.4 10A8 8 0 1 0 20 13"/></svg></button>
+        <button data-e="small" aria-label="縮小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button data-e="big" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+        <button data-e="del" aria-label="拿掉這朵花"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+      </div>
+    </section>
+    <aside>
+      <div class="pane" id="pane0">
+        <div class="phead"><h1>送你一束花</h1><p>這些花都來自我們做過的花禮，挑你喜歡的，綁成一束。</p></div>
+        <div id="strip" tabindex="0" aria-label="花材照片，左右滑動"></div>
+        <div id="cap" aria-live="polite"></div>
+        <div class="acts"><button class="b" id="undo">復原</button><button class="b" id="clear">清空</button><span id="count"></span><button class="b pri" id="toWrap">包起來</button></div>
+      </div>
+      <div class="pane" id="pane1" hidden>
+        <div class="phead"><h2>選包裝</h2><p>還想移動花的位置，直接在花束上拖就可以。</p></div>
+        <div class="opts"><fieldset><legend>包裝紙</legend><div id="papers" class="sw"></div></fieldset><fieldset><legend>緞帶</legend><div id="ribbons" class="sw"></div></fieldset></div>
+        <div class="acts"><button class="b" id="back0">回去挑花</button><button class="b pri" id="toCard">寫卡片</button></div>
+      </div>
+      <div class="pane" id="pane2" hidden>
+        <div class="phead"><h2>寫一句話</h2></div>
+        <div class="form"><div class="two"><label>給<input id="fTo" maxlength="14" autocomplete="off" placeholder="收花的人"></label><label>署名<input id="fFrom" maxlength="14" autocomplete="off" placeholder="你的名字"></label></div>
+          <label>想說的話<textarea id="fMsg" maxlength="60" rows="2" placeholder="最多 60 個字"></textarea></label><div id="ideas" role="group" aria-label="可以直接用的句子"></div></div>
+        <div class="acts"><button class="b" id="back1">改包裝</button><button class="b" id="link">複製連結</button><button class="b pri" id="save">儲存圖片</button></div>
+      </div>
+      <div class="pane" id="paneG" hidden>
+        <div class="phead"><h2 id="gT">有人送你一束花</h2><p>這束花是一朵一朵挑好、親手綁的。</p></div>
+        <div class="gift"><button class="b pri" id="mine">我也做一束</button><button class="b" id="gSave">儲存圖片</button><a class="b" href="https://line.me/R/ti/p/@210xbsna" target="_blank" rel="noopener">訂一束真的花</a></div>
+      </div>
+    </aside>
+  </main>
+</div>
+<dialog id="out" aria-label="你的花束圖片"><button class="x" id="outX" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><img id="outImg" alt="你的花束卡片"><p id="outTip"></p>
+  <div class="acts"><button class="b pri" id="share">分享圖片</button><a class="b" id="dl" download="bouquet.png">下載</a><a class="b" href="https://line.me/R/ti/p/@210xbsna" target="_blank" rel="noopener">訂一束真的花</a></div></dialog>
+<div id="toast" role="status"></div>
+<script src="flowers.js"></script><script src="app.js"></script>
+</body></html>
