@@ -63,8 +63,7 @@
       button{font:inherit;cursor:pointer}
       a{color:var(--ink)}
       :focus-visible{outline:1px solid var(--ink);outline-offset:3px}
-      img{display:block;max-width:100%;filter:saturate(.68) contrast(.99) brightness(1.02)}
-      @media (prefers-color-scheme: dark){img{filter:saturate(.6) brightness(.92)}}
+      img{display:block;max-width:100%}
       h1,h2,h3{font-family:var(--display);color:var(--ink);font-weight:400}
       .sheet{max-width:1180px;margin:0 auto;background:var(--sheet);
         border-left:1px solid var(--line);border-right:1px solid var(--line);
@@ -150,8 +149,6 @@
       .card{border-top:1px solid var(--line-ink);padding:26px 0 40px;margin-top:34px;display:flex;flex-direction:column}
       .card .ph{aspect-ratio:4/5;overflow:hidden;background:var(--sheet2)}
       .card .ph img{width:100%;height:100%;object-fit:cover;transition:filter .8s ease}
-      .card:hover .ph img{filter:saturate(1) contrast(1)}
-      @media (prefers-color-scheme: dark){.card:hover .ph img{filter:saturate(.9) brightness(1)}}
       .card .noph{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:26px;text-align:center;border:1px solid var(--line);margin:10px;background:var(--sheet)}
       .noph .ini{font-family:var(--display);font-style:italic;font-size:2.2rem;color:var(--muted);line-height:1}
       .noph .small{font-family:var(--sans);font-size:.58rem;color:var(--faint);letter-spacing:.3em;text-transform:uppercase;line-height:2}
@@ -459,6 +456,7 @@ a.mk:hover{border-color:var(--ink)}
       html.night{--outer:#0d0c0a;--sheet:#14130f;--sheet2:#1b1914;--ink:#ebe5d4;--body:#c2bcab;--muted:#a19b89;--faint:#7e7866;--line:#2f2c24;--line-ink:#ebe5d4;--rv-bg1:#1b1914;--rv-bg2:#211e16;--rv-bg3:#1e1b16;--accent:#6e5c1d;--accent-soft:#2b2618;--accent-ink:#e3c66a;color-scheme:dark}
       img{transition:filter var(--lamp-t) ease}
       html.night img{filter:grayscale(.85) brightness(.62) contrast(.95)}
+      html.night .card:hover .ph img{filter:none}
       html.night .brand img,html.night #intro img{filter:invert(1) brightness(.92)}
       html.night .sheet{box-shadow:none}
       .hero{position:relative}
