@@ -514,7 +514,14 @@ a.mk:hover{border-color:var(--ink)}
       @media (max-width:900px){.lamp{width:52px;height:100px;right:12px}.lamp .halo{width:170px;height:170px;margin-left:-85px;bottom:-46px}}
       @media (prefers-reduced-motion: reduce){.lamp .sw{animation:none}.lamp.flicker .on{animation:none}#lampGlow.spread{animation:none}:root{--lamp-t:0s}.lamp img,.lamp .halo{transition:none}}
     </style>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C1JMFTWDNF"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-C1JMFTWDNF',{anonymize_ip:true});</script></head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C1JMFTWDNF"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-C1JMFTWDNF',{anonymize_ip:true});</script><script>document.addEventListener('click',function(e){
+var t=e.target.closest&&e.target.closest('a[href],[data-ask],[data-open],#copyBtn');if(!t||!window.gtag)return;
+var h=t.getAttribute('href')||'',s=t.closest('section[id],dialog[id],footer,header'),p={place:s?(s.id||s.tagName.toLowerCase()):'page'},n='';
+if(t.dataset.ask){n='order_open';p.work_id=t.dataset.ask}else if(t.dataset.open){n='work_view';p.work_id=t.dataset.open}
+else if(t.id==='copyBtn')n='order_copy';
+else if(/line\.me/.test(h))n='line_click';else if(/ig\.me|instagram\.com/.test(h))n='ig_click';
+else if(/maps\.google|google\.com\/maps/.test(h))n='map_click';
+if(n)gtag('event',n,p)},true);</script></head>
   <body>
     <div id="lampGlow" aria-hidden="true"></div>
     <button class="gotop" id="gotop" type="button" aria-label="回到頂端" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
@@ -585,7 +592,7 @@ document.querySelectorAll('a[href="#market"]').forEach(function(l){l.remove()})}
                 <h2>收到花的人怎麼說</h2>
               </div>
               <div class="rv-sum">
-                <div class="avs" aria-hidden="true"><span>C</span><span>E</span><span>K</span><span>A</span><span>+4</span></div>
+                <div class="avs" aria-hidden="true"><span>C</span><span>E</span><span>K</span><span>A</span><span>+6</span></div>
                 <div class="rv-score"><b id="rvAvg">0.0</b><span class="stars" aria-label="五顆星">★★★★★</span><small>共 <span id="rvCnt">0</span> 則評價</small></div>
               </div>
             </div>
@@ -904,13 +911,13 @@ const goHash=()=>{const h=location.hash.slice(1);if(!/^w-/.test(h))return;const 
  const M={
   A:[[0,0,1,.22],[0,.22,1,.27],[0,.49,.5,.17],[0,.66,1,.34],[.5,.49,.5,.17]],
   B:[[0,0,1,.32],[0,.32,1,.2],[0,.52,.5,.17],[0,.69,1,.31],[.5,.52,.5,.17]],
-  C:[[0,0,1,.18],[0,.18,1,.14],[0,.32,1,.18],[0,.5,1,.3],[0,.8,1,.2]]};
- // 以下為 Google 地圖真實評論（2026/12/15 擷取，節錄原文）
+  C:[[0,0,1,.18],[0,.18,1,.19],[0,.37,1,.19],[0,.56,1,.27],[0,.83,1,.17]]};
+ // 以下為 Google 地圖真實評論（2026/12/31 擷取，共 10 則，節錄原文；每位客人只放一張卡）
  const P=[
   {lay:'A',bg:'--rv-bg1',c:[
    {t:'q',av:'C',name:'champion',role:'Google 評論・4 個月前',text:'只要有送花的需求我都會找老闆娘。每次跟她溝通完，<mark>最後做出來的成品都比我原本想像的還要好看</mark>，完全不用擔心想像跟成品有落差。'},
    {t:'p',img:'img/B1215_hold2.jpg',title:'藍白捧花',text:'依婚紗與場地配色'},
-   {t:'s',num:5,suf:'.0',lab:'Google 評分',sub:'8 則評論・全部五星'},
+   {t:'s',num:5,suf:'.0',lab:'Google 評分',sub:'10 則評論・全部五星'},
    {t:'q',av:'S',name:'諺Steven',role:'Google 評論・5 個月前',text:'<mark>可依照喜好客製，完全符合需求</mark>。'},
    {t:'q',av:'A',name:'啊欸不是',role:'Google 評論・1 個月前',text:'<mark>花非常漂亮</mark>～'}]},
   {lay:'B',bg:'--rv-bg2',c:[
@@ -921,9 +928,9 @@ const goHash=()=>{const h=location.hash.slice(1);if(!/^w-/.test(h))return;const 
    {t:'p',img:'img/D1215_pair_hq.jpg',title:'場地佈置',text:'依空間與光線配置花量'}]},
   {lay:'C',bg:'--rv-bg3',c:[
    {t:'q',av:'周',name:'周宸軒',role:'Google 評論・花藝課程',text:'選材一點都不馬虎，<mark>耐心教學指導且美感極佳</mark>。'},
-   {t:'s',num:8,suf:'',lab:'則 Google 評論',sub:'每一則都是五顆星'},
+   {t:'q',av:'A',name:'Ada Chen',role:'Google 評論・聖誕手作課程',text:'從剪樹到佈置，今年有<mark>自己的專屬聖誕樹</mark>，真的太愛了。'},
    {t:'q',av:'K',name:'莊凱傑Kurt Chuang',role:'Google 評論・5 個月前',text:'把預算告知後，就全權交給店家安排，<mark>意外的得到花藝師提出很喜歡的想法</mark>。'},
-   {t:'q',av:'C',name:'champion',role:'Google 評論・4 個月前',text:'從朋友結婚的捧花、交換小花束到長輩生日花束，<mark>價格也很公道</mark>，甚至朋友看到還會問我是哪一間。'},
+   {t:'q',av:'B',name:'B Hsu',role:'Google 評論・2026 年 12 月',text:'現在有實體店了好開心，營業時間也好上班族&amp;親子友善。這次訂的聖誕花圈<mark>超有份量，還有淡淡的香味</mark>，很有氣氛，當禮物超體面～'},
    {t:'p',img:'img/ig_trees1111.jpg',title:'聖誕小樹課程',text:'一起做一棵自己的聖誕樹'}]}];
  const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const html=d=>d.t==='q'?`<span class="bq-tag">Google</span><div class="bq-top"><span class="bq-av">${esc(d.av)}</span><div class="bq-name">${esc(d.name)}<span class="ck">✓</span><small>${esc(d.role)}</small></div></div><p class="bq-text">${d.text}</p><div class="bq-stars">★★★★★</div><div class="bq-sig">— ${esc(d.name)}</div>`
@@ -961,7 +968,7 @@ const goHash=()=>{const h=location.hash.slice(1);if(!/^w-/.test(h))return;const 
  // 進入視窗才開始：首頁動畫＋分數跳動
  let started=false;new IntersectionObserver((es,ob)=>{if(!es[0].isIntersecting||started)return;started=true;ob.disconnect();
   inAnim(0);const a={v:0};gsap.to(a,{v:5,duration:1.4,ease:'power2.out',onUpdate:()=>document.getElementById('rvAvg').textContent=a.v.toFixed(1)});
-  const b={v:0};gsap.to(b,{v:8,duration:1.4,ease:'power2.out',onUpdate:()=>document.getElementById('rvCnt').textContent=Math.round(b.v)});arm()},{threshold:.25}).observe(sec);
+  const b={v:0};gsap.to(b,{v:10,duration:1.4,ease:'power2.out',onUpdate:()=>document.getElementById('rvCnt').textContent=Math.round(b.v)});arm()},{threshold:.25}).observe(sec);
 })();
     </script>
   </body>

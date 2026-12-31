@@ -41,7 +41,14 @@
 .stick{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--sheet);border-top:1px solid var(--line);padding:10px 16px;gap:10px;z-index:30}
 .stick a{flex:1;text-align:center;padding:12px 0;font-family:var(--sans);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);color:var(--ink)}.stick a.s{background:var(--ink);color:var(--sheet)}
 body{padding-bottom:70px}}
-</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-C1JMFTWDNF"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-C1JMFTWDNF',{anonymize_ip:true});</script>
+</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-C1JMFTWDNF"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-C1JMFTWDNF',{anonymize_ip:true});</script><script>document.addEventListener('click',function(e){
+var t=e.target.closest&&e.target.closest('a[href],[data-ask],[data-open],#copyBtn');if(!t||!window.gtag)return;
+var h=t.getAttribute('href')||'',s=t.closest('section[id],dialog[id],footer,header'),p={place:s?(s.id||s.tagName.toLowerCase()):'page'},n='';
+if(t.dataset.ask){n='order_open';p.work_id=t.dataset.ask}else if(t.dataset.open){n='work_view';p.work_id=t.dataset.open}
+else if(t.id==='copyBtn')n='order_copy';
+else if(/line\.me/.test(h))n='line_click';else if(/ig\.me|instagram\.com/.test(h))n='ig_click';
+else if(/maps\.google|google\.com\/maps/.test(h))n='map_click';
+if(n)gtag('event',n,p)},true);</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "預算大概怎麼抓？", "acceptedAnswer": {"@type": "Answer", "text": "花束與盆花的起始價格見上方各分類；實際金額依尺寸、花材與場合而定，告訴我們預算就會幫你調整搭配。"}}, {"@type": "Question", "name": "多久前要預訂？", "acceptedAnswer": {"@type": "Answer", "text": "一般花禮建議提前 3–5 天預訂；婚禮、開幕、節慶與佈置請更早聯絡。"}}, {"@type": "Question", "name": "可以指定花材或顏色嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以指定顏色與喜歡的方向，實際花材會依當天花市到貨調整，花朵大小與色澤也會因季節略有不同。"}}, {"@type": "Question", "name": "可以自取或配送嗎？", "acceptedAnswer": {"@type": "Answer", "text": "自取不受營業時間限制，前一天告訴我們預計到店時間即可；大高雄地區也可配送。"}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "沓沓日花", "item": "https://chichisflower.com/"}, {"@type": "ListItem", "position": 2, "name": "選購指南", "item": "https://chichisflower.com/guide/"}]}</script>
 </head><body><div class="sheet"><div class="topbar">
         <div class="in topbar-in">
